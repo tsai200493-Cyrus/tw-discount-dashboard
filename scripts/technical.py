@@ -323,6 +323,23 @@ def analyze_technical(price_rows: list[dict[str, Any]], keep_days: int = 150) ->
         for r in norm[-keep_days:]
     ]
 
+    # 指標逐日序列（跟 candles 一一對齊），前端畫線直接用，不在瀏覽器重算
+    # ——算法只留這一份，前端改了畫法也不會跟這裡的判讀對不上。
+    def _tail(series: list[float | None], digits: int) -> list[float | None]:
+        return [_r(v, digits) for v in series[-keep_days:]]
+
+    series = {
+        "ma5": _tail(ma5_s, 2),
+        "ma20": _tail(ma20_s, 2),
+        "ma60": _tail(ma60_s, 2),
+        "bb_up": _tail(bb_up_s, 2),
+        "bb_lo": _tail(bb_lo_s, 2),
+        "rsi": _tail(rsi_s, 1),
+        "macd": _tail(macd_s, 3),
+        "sig": _tail(sig_s, 3),
+        "vol_ma5": _tail(vol_ma5_s, 0),
+    }
+
     return {
         "date": norm[-1]["date"],
         "price": round(price, 2),
@@ -351,4 +368,5 @@ def analyze_technical(price_rows: list[dict[str, Any]], keep_days: int = 150) ->
         "signals": signals,
         "flags": flags,
         "candles": candles,
+        "series": series,
     }

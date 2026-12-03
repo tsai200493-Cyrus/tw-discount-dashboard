@@ -36,13 +36,16 @@ jobs:
       - run: pip install cryptography==43.0.3
 
       # data.json 不加密：repo 是公開的，它本來就在 GitHub 上看得到，加密發佈的那份擋不了什麼
-      - name: 打包並加密 index.html
+      # 每一頁 HTML 都要過 seal，漏了就是不用密碼也打得開（kline.html 加進來前就是這樣）。
+      # 兩頁用同一個 --store：同密碼＋同鹽推出同一把金鑰，手機記住一次兩頁都開得了。
+      - name: 打包並加密 index.html、kline.html
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: |
           mkdir _site
           cp -r docs/. _site/
           python .github/seal.py docs/index.html _site/index.html --store tw-discount-dashboard-key
+          python .github/seal.py docs/kline.html _site/kline.html --store tw-discount-dashboard-key
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

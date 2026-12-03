@@ -60,8 +60,16 @@ watchlist.txt                 ← 你唯一要改的檔（加/刪股票）
 scripts/build_data.py         ← 抓 FinMind + 算分數 → 產生 docs/data.json
 docs/index.html               ← 儀表板（讀 data.json）
 docs/data.json                ← 產出資料（Action 自動更新，不用手改）
+scripts/build_kline.py        ← 讀 data.json（清單＋配股校正）+ 抓日線 → 產生 docs/kline.json
+scripts/technical.py          ← K 線技術指標與判讀（均線、RSI、MACD、布林、型態）
+docs/kline.html               ← K 線技術面頁（只讀 kline.json，不自己算；首頁右上角 K 線圖示進入）
+docs/kline.json               ← 產出資料（跟 data.json 同一支 Action 產生）
 .github/workflows/update.yml  ← 排程：每交易日收盤後 + 你改 watchlist 時 + 手動
 ```
+
+K 線的指標**只在 `technical.py` 算一次**，逐日序列放進 `kline.json` 的 `series`，前端只負責畫。
+要改指標或判讀規則，只改 `technical.py`；別在 `kline.html` 裡再寫一份算法。
+技術面不進主站的進場時機分數。
 
 ---
 

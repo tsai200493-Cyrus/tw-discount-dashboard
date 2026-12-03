@@ -50,12 +50,6 @@
   .btn:hover{border-color:var(--muted);color:var(--ink)}
   .btn:disabled{opacity:.55;cursor:default}
 
-  /* 即時備援提示橫幅 */
-  .mode-banner{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--panel);
-    border:1px solid var(--line);font-size:.78rem;color:var(--muted);
-    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .mode-banner b{color:var(--ink)}
-
   /* 篩選與搜尋列 */
   .toolbar{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px}
   .search-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -184,10 +178,6 @@
     </div>
   </header>
 
-  <div class="mode-banner" id="modeBanner" hidden>
-    <span id="modeMsg"></span>
-    <button class="btn" id="scanAllBtn" type="button">掃描全部標的</button>
-  </div>
 
   <section class="toolbar" id="toolbar" hidden>
     <div class="search-row">
@@ -213,7 +203,6 @@
   const fmtInt = v => (v == null || Number.isNaN(v)) ? "—" : Math.round(v).toLocaleString("zh-TW");
   const chgCls = v => (v == null || v === 0) ? "flat" : (v > 0 ? "up" : "down");
   const chgTxt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "%";
-  const round = (v, d=2) => v == null ? null : Math.round(v * (10 ** d)) / (10 ** d);
 
   // 主題初始化
   const THEME_KEY = "tw-discount-kline-theme";
@@ -231,7 +220,6 @@
   });
 
   const ST = {
-    mode: "prebuilt", // prebuilt (kline.json) | live_fallback (data.json + FinMind)
     data: null,
     stocks: [],
     selected: null,
@@ -242,256 +230,23 @@
     sub: "vol",
     ov: { ma5: true, ma20: true, ma60: true, bb: false, sr: true },
     focus: null,
-    cache: new Map(),
-    inflight: new Map(),
-    scanning: false,
     chart: null,
   };
 
-  // ── 技術指標計算（與 scripts/technical.py 完全一致） ──
-  function sma(arr, w) {
-    const out = new Array(arr.length).fill(null);
-    if (arr.length < w) return out;
-    let s = 0;
-    for (let i = 0; i < w; i++) s += arr[i];
-    out[w - 1] = s / w;
-    for (let i = w; i < arr.length; i++) {
-      s += arr[i] - arr[i - w];
-      out[i] = s / w;
-    }
-    return out;
-  }
-  function ema(arr, w) {
-    const out = new Array(arr.length).fill(null);
-    if (arr.length < w) return out;
-    const k = 2 / (w + 1);
-    let e = 0;
-    for (let i = 0; i < w; i++) e += arr[i];
-    e /= w;
-    out[w - 1] = e;
-    for (let i = w; i < arr.length; i++) {
-      e = arr[i] * k + e * (1 - k);
-      out[i] = e;
-    }
-    return out;
-  }
-  function rsiSeries(closes, w = 14) {
-    const out = new Array(closes.length).fill(null);
-    if (closes.length <= w) return out;
-    const gains = [], losses = [];
-    for (let i = 1; i < closes.length; i++) {
-      const d = closes[i] - closes[i - 1];
-      gains.push(Math.max(d, 0));
-      losses.push(Math.max(-d, 0));
-    }
-    let ag = 0, al = 0;
-    for (let i = 0; i < w; i++) { ag += gains[i]; al += losses[i]; }
-    ag /= w; al /= w;
-    const calc = (g, l) => l === 0 ? (g > 0 ? 100 : 50) : 100 - 100 / (1 + g / l);
-    out[w] = calc(ag, al);
-    for (let i = w; i < gains.length; i++) {
-      ag = (ag * (w - 1) + gains[i]) / w;
-      al = (al * (w - 1) + losses[i]) / w;
-      out[i + 1] = calc(ag, al);
-    }
-    return out;
-  }
-  function calcIndicators(code, candles) {
-    if (ST.cache.has(code)) return ST.cache.get(code);
-    const closes = candles.map(c => c[4]);
-    const vols = candles.map(c => c[5]);
-    const ma5 = sma(closes, 5);
-    const ma20 = sma(closes, 20);
-    const ma60 = sma(closes, 60);
-    const volMa5 = sma(vols, 5);
-    const bbUp = new Array(closes.length).fill(null);
-    const bbLo = new Array(closes.length).fill(null);
-    for (let i = 19; i < closes.length; i++) {
-      const m = ma20[i];
-      let v = 0;
-      for (let j = i - 19; j <= i; j++) v += (closes[j] - m) ** 2;
-      const sd = Math.sqrt(v / 20);
-      bbUp[i] = m + 2 * sd;
-      bbLo[i] = m - 2 * sd;
-    }
-    const rsi = rsiSeries(closes, 14);
-    const e12 = ema(closes, 12), e26 = ema(closes, 26);
-    const macd = closes.map((_, i) => (e12[i] != null && e26[i] != null) ? e12[i] - e26[i] : null);
-    const validIdx = [], validVals = [];
-    macd.forEach((v, i) => { if (v != null) { validIdx.push(i); validVals.push(v); } });
-    const sig = new Array(closes.length).fill(null);
-    if (validVals.length >= 9) {
-      const sub = ema(validVals, 9);
-      validIdx.forEach((idx, j) => { sig[idx] = sub[j]; });
-    }
-    const hist = macd.map((v, i) => (v != null && sig[i] != null) ? v - sig[i] : null);
-    const res = { ma5, ma20, ma60, bbUp, bbMid: ma20, bbLo, rsi, macd, sig, hist, volMa5 };
-    ST.cache.set(code, res);
-    return res;
-  }
-
-  function detectPatternsJS(candles) {
-    if (candles.length < 2) return [];
-    const cur = candles[candles.length - 1], prev = candles[candles.length - 2];
-    const [, o, h, l, c] = cur, [, po, ph, pl, pc] = prev;
-    const rng = h - l, body = Math.abs(c - o);
-    const upSh = h - Math.max(o, c), loSh = Math.min(o, c) - l;
-    const chg = pc > 0 ? (c - pc) / pc * 100 : 0;
-    const pats = [];
-    if (rng > 0) {
-      const br = body / rng;
-      if (br <= 0.12) pats.push("十字線（多空拉鋸）");
-      else if (br >= 0.65 && chg >= 2.5 && c > o) pats.push("長紅 K（買盤強勢）");
-      else if (br >= 0.65 && chg <= -2.5 && c < o) pats.push("長黑 K（賣壓沉重）");
-      if (loSh >= Math.max(body * 2, rng * 0.45) && upSh <= rng * 0.25) pats.push("長下影線（低檔承接）");
-      else if (upSh >= Math.max(body * 2, rng * 0.45) && loSh <= rng * 0.25) pats.push("長上影線（高檔遇壓）");
-    }
-    if (pc < po && c > o && o <= pc && c >= po && body > Math.abs(pc - po)) pats.push("多頭吞噬（留意轉強）");
-    else if (pc > po && c < o && o >= pc && c <= po && body > Math.abs(pc - po)) pats.push("空頭吞噬（留意轉弱）");
-    if (l > ph && ph > 0) { const g = (l - ph) / ph * 100; if (g >= 0.5) pats.push(`向上跳空缺口（+${g.toFixed(1)}%）`); }
-    else if (h < pl && pl > 0) { const g = (pl - h) / pl * 100; if (g >= 0.5) pats.push(`向下跳空缺口（-${g.toFixed(1)}%）`); }
-    return pats;
-  }
-
-  function analyzeClientCandles(code, candles) {
-    ST.cache.delete(code);
-    const ind = calcIndicators(code, candles);
-    const n = candles.length, last = candles[n - 1], prev = n >= 2 ? candles[n - 2] : null;
-    const price = last[4], prevClose = prev ? prev[4] : null;
-    const chgPct = (prevClose && prevClose > 0) ? (price - prevClose) / prevClose * 100 : null;
-    const vol = last[5];
-    const rsi = ind.rsi[n - 1], macdV = ind.macd[n - 1], macdS = ind.sig[n - 1], macdH = ind.hist[n - 1];
-    const pMacd = n >= 2 ? ind.macd[n - 2] : null, pSig = n >= 2 ? ind.sig[n - 2] : null;
-    const ma5 = ind.ma5[n - 1], ma20 = ind.ma20[n - 1], ma60 = ind.ma60[n - 1];
-    const bbUp = ind.bbUp[n - 1], bbMid = ind.bbMid[n - 1], bbLo = ind.bbLo[n - 1];
-    const volMa5 = ind.volMa5[n - 1];
-    const volRatio = (volMa5 && volMa5 > 0) ? vol / volMa5 : null;
-    const bias20 = (ma20 && ma20 > 0) ? (price - ma20) / ma20 * 100 : null;
-    const bias60 = (ma60 && ma60 > 0) ? (price - ma60) / ma60 * 100 : null;
-    const bbPos = (bbUp != null && bbLo != null && bbUp > bbLo) ? (price - bbLo) / (bbUp - bbLo) * 100 : null;
-    const win20 = candles.slice(-20);
-    const sup20 = Math.min(...win20.map(r => r[3])), res20 = Math.max(...win20.map(r => r[2]));
-
-    const signals = [], flags = [];
-    if (rsi != null) {
-      if (rsi < 30) { signals.push(`RSI ${rsi.toFixed(1)}，進入超賣區（<30），留意反彈訊號`); flags.push("rsi_oversold"); }
-      else if (rsi > 70) { signals.push(`RSI ${rsi.toFixed(1)}，進入超買區（>70），注意短線拉回風險`); flags.push("rsi_overbought"); }
-      else signals.push(`RSI ${rsi.toFixed(1)}，位於中性區間`);
-    }
-    if (macdV != null && macdS != null && pMacd != null && pSig != null) {
-      if (pMacd <= pSig && macdV > macdS) { signals.push("MACD 黃金交叉（DIF 向上突破 Signal）"); flags.push("macd_gold"); }
-      else if (pMacd >= pSig && macdV < macdS) { signals.push("MACD 死亡交叉（DIF 向下跌破 Signal）"); flags.push("macd_dead"); }
-      else if (macdV > macdS) signals.push("MACD 偏多（DIF 位於 Signal 之上）");
-      else signals.push("MACD 偏空（DIF 位於 Signal 之下）");
-    }
-    let maState = "中性";
-    if (ma5 && ma20 && ma60) {
-      if (price > ma5 && ma5 > ma20 && ma20 > ma60) {
-        signals.push(`均線多頭排列（價 > MA5 ${ma5.toFixed(2)} > MA20 ${ma20.toFixed(2)} > MA60 ${ma60.toFixed(2)}）`);
-        flags.push("bull_ma"); maState = "多頭排列";
-      } else if (price < ma5 && ma5 < ma20 && ma20 < ma60) {
-        signals.push(`均線空頭排列（價 < MA5 ${ma5.toFixed(2)} < MA20 ${ma20.toFixed(2)} < MA60 ${ma60.toFixed(2)}）`);
-        flags.push("bear_ma"); maState = "空頭排列";
-      } else if (price > ma20) {
-        signals.push(`股價站上月線 MA20（${ma20.toFixed(2)}），短中期偏多`);
-        flags.push("above_ma20"); maState = "站上月線";
-      } else {
-        signals.push(`股價跌破月線 MA20（${ma20.toFixed(2)}），短中期偏弱`);
-        flags.push("below_ma20"); maState = "跌破月線";
-      }
-    } else if (ma20) {
-      if (price > ma20) { signals.push(`股價站上月線 MA20（${ma20.toFixed(2)}）`); flags.push("above_ma20"); maState = "站上月線"; }
-      else { signals.push(`股價跌破月線 MA20（${ma20.toFixed(2)}）`); flags.push("below_ma20"); maState = "跌破月線"; }
-    }
-    if (bbUp != null && bbLo != null) {
-      if (price >= bbUp) { signals.push(`股價觸及布林上軌（${bbUp.toFixed(2)}），留意短線壓力`); flags.push("bb_upper"); }
-      else if (price <= bbLo) { signals.push(`股價觸及布林下軌（${bbLo.toFixed(2)}），留意下檔支撐`); flags.push("bb_lower"); }
-    }
-    if (volRatio != null) {
-      if (volRatio >= 1.5) { signals.push(`成交量爆量（為 5 日均量的 ${volRatio.toFixed(1)} 倍），需確認方向`); flags.push("vol_surge"); }
-      else if (volRatio <= 0.55) { signals.push(`成交量明顯縮量（僅 5 日均量的 ${volRatio.toFixed(2)} 倍）`); flags.push("vol_dry"); }
-    }
+  // ── 技術指標：全部由 scripts/technical.py 算好放進 kline.json 的 series，這裡只讀不算 ──
+  function indicators(stock) {
+    const s = stock.series || {};
+    const n = (stock.candles || []).length;
+    const col = k => (Array.isArray(s[k]) && s[k].length === n) ? s[k] : new Array(n).fill(null);
+    const ma20 = col("ma20"), macd = col("macd"), sig = col("sig");
     return {
-      date: last[0], price: round(price, 2), prev_close: round(prevClose, 2), chg_pct: round(chgPct, 2),
-      volume_lots: vol, rsi: round(rsi, 1), macd: round(macdV, 3), macd_signal: round(macdS, 3),
-      macd_hist: round(macdH, 3), ma5: round(ma5, 2), ma20: round(ma20, 2), ma60: round(ma60, 2),
-      bias20: round(bias20, 1), bias60: round(bias60, 1), bb_upper: round(bbUp, 2), bb_mid: round(bbMid, 2),
-      bb_lower: round(bbLo, 2), bb_pos: round(bbPos, 0), vol_ma5: round(volMa5, 0), vol_ratio: round(volRatio, 2),
-      support_20: round(sup20, 2), resistance_20: round(res20, 2), ma_state: maState,
-      patterns: detectPatternsJS(candles), signals, flags, candles: candles.slice(-150),
+      ma5: col("ma5"), ma20, ma60: col("ma60"),
+      bbUp: col("bb_up"), bbMid: ma20, bbLo: col("bb_lo"),
+      rsi: col("rsi"), macd, sig,
+      hist: macd.map((v, i) => (v != null && sig[i] != null) ? v - sig[i] : null),
+      volMa5: col("vol_ma5"),
     };
   }
-
-  async function ensureStockLoaded(stock) {
-    if (stock.candles && stock.candles.length) return stock;
-    if (ST.inflight.has(stock.code)) return ST.inflight.get(stock.code);
-    const p = (async () => {
-      stock._loading = true;
-      stock._error = null;
-      if (ST.selected === stock.code) renderLayout();
-      try {
-        const d0 = new Date(Date.now() - 240 * 86400000).toISOString().slice(0, 10);
-        const url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${encodeURIComponent(stock.code)}&start_date=${d0}`;
-        const resp = await fetch(url);
-        const payload = await resp.json();
-        if (payload.status !== 200 || !Array.isArray(payload.data) || payload.data.length < 20) {
-          throw new Error(payload.msg || "FinMind 回傳日線不足");
-        }
-        const rows = payload.data.slice().sort((a, b) => a.date < b.date ? -1 : 1);
-        const pf = stock.per_fix;
-        const f = (pf && pf.factor) ? Number(pf.factor) : 1;
-        const ex = pf ? pf.from : null;
-        const candles = [];
-        for (const r of rows) {
-          if (!r.close) continue;
-          const adj = ex && r.date < ex && f > 0 && f !== 1;
-          let o = Number(r.open || r.close), h = Number(r.max || r.close), l = Number(r.min || r.close), c = Number(r.close);
-          let vol = Number(r.Trading_Volume || 0);
-          if (adj) { o /= f; h /= f; l /= f; c /= f; vol *= f; }
-          candles.push([r.date, round(o, 2), round(Math.max(h, o, c), 2), round(Math.min(l, o, c), 2), round(c, 2), Math.round(vol / 1000)]);
-        }
-        if (candles.length < 20) throw new Error("有效日線筆數不足");
-        Object.assign(stock, analyzeClientCandles(stock.code, candles));
-        stock._loaded = true;
-      } catch (err) {
-        stock._error = err.message || "FinMind 讀取失敗";
-      } finally {
-        stock._loading = false;
-        ST.inflight.delete(stock.code);
-        updateModeBanner();
-        renderToolbar();
-        renderLayout();
-      }
-      return stock;
-    })();
-    ST.inflight.set(stock.code, p);
-    return p;
-  }
-
-  function updateModeBanner() {
-    if (ST.mode !== "live_fallback") { $("modeBanner").hidden = true; return; }
-    const loaded = ST.stocks.filter(s => s.candles && s.candles.length).length;
-    $("modeBanner").hidden = false;
-    $("modeMsg").innerHTML =
-      `<b>即時查詢模式</b>（尚未產出 <code>kline.json</code>）：點選個股即向 FinMind 載入日線與計算指標（已載入 <b>${loaded}/${ST.stocks.length}</b> 檔）。`;
-    const btn = $("scanAllBtn");
-    btn.disabled = ST.scanning || loaded >= ST.stocks.length;
-    btn.textContent = ST.scanning ? `掃描中 (${loaded}/${ST.stocks.length})…` : (loaded >= ST.stocks.length ? "已全部載入" : "掃描全部標的");
-  }
-
-  $("scanAllBtn").addEventListener("click", async () => {
-    if (ST.scanning) return;
-    ST.scanning = true;
-    updateModeBanner();
-    for (const s of ST.stocks) {
-      if (!s.candles || !s.candles.length) {
-        await ensureStockLoaded(s);
-        await new Promise(r => setTimeout(r, 220));
-      }
-    }
-    ST.scanning = false;
-    updateModeBanner();
-  });
 
   function filteredStocks() {
     const q = ST.q.trim().toLowerCase();
@@ -551,14 +306,13 @@
     if (fl.includes("rsi_overbought")) out.push(`<span class="b warn">RSI超買</span>`);
     if (fl.includes("vol_surge")) out.push(`<span class="b warn">爆量</span>`);
     if (!out.length && s.ma_state) out.push(`<span class="b">${esc(s.ma_state)}</span>`);
-    if (!out.length && ST.mode === "live_fallback" && !s.candles) out.push(`<span class="b">點擊載入K線</span>`);
     return out.slice(0, 3).join("");
   }
 
   function renderLayout() {
     const list = filteredStocks();
     if (!list.length) {
-      $("main").innerHTML = `<div class="empty">目前篩選條件下沒有符合的股票。${ST.mode === "live_fallback" ? "<br>（即時模式下請先點上方「掃描全部標的」才能依技術訊號篩選全清單）" : ""}</div>`;
+      $("main").innerHTML = `<div class="empty">目前篩選條件下沒有符合的股票。</div>`;
       return;
     }
     if (!ST.selected || !list.some(s => s.code === ST.selected)) {
@@ -593,13 +347,8 @@
     const tagsHTML = (cur.tags || []).map(t => `<span class="b">#${esc(t)}</span>`).join("");
 
     let bodyInner = "";
-    if (cur._loading) {
-      bodyInner = `<div class="empty">正在向 FinMind 讀取 ${esc(cur.name)}（${esc(cur.code)}）日線與計算技術指標…</div>`;
-    } else if (cur._error) {
-      bodyInner = `<div class="empty"><span class="err">讀取失敗：${esc(cur._error)}</span><br><br><button type="button" class="btn" id="retryBtn">重新讀取</button></div>`;
-    } else if (!cur.candles || !cur.candles.length) {
-      bodyInner = `<div class="empty">準備載入 K 線…</div>`;
-      setTimeout(() => ensureStockLoaded(cur), 0);
+    if (!cur.candles || !cur.candles.length) {
+      bodyInner = `<div class="empty">這檔這次沒抓到日線，等下一次更新。</div>`;
     } else {
       const patsHTML = (cur.patterns && cur.patterns.length)
         ? `<div class="sec-title">最新 K 線型態</div><div class="pat-row">${cur.patterns.map(p => `<span class="pat">${esc(p)}</span>`).join("")}</div>`
@@ -692,8 +441,6 @@
 
     $("main").innerHTML = listHTML + detailHTML;
     if (cur.candles && cur.candles.length) drawChart(cur);
-    const rb = $("retryBtn");
-    if (rb) rb.addEventListener("click", () => { cur._error = null; ensureStockLoaded(cur); });
   }
 
   function readoutHTML(row, prevClose, ind) {
@@ -717,7 +464,7 @@
   function drawChart(stock) {
     const candles = stock.candles || [];
     if (!candles.length) return;
-    const ind = calcIndicators(stock.code, candles);
+    const ind = indicators(stock);
     const total = candles.length;
     const n = Math.min(ST.range, total);
     const offset = total - n;
@@ -980,14 +727,13 @@
   window.addEventListener("pointerup", () => { dragging = false; });
   window.addEventListener("pointercancel", () => { dragging = false; });
 
-  // ── 啟動：優先讀 kline.json，若尚未產出則自動降級讀 data.json + 即時抓 FinMind ──
+  // ── 啟動：只讀 kline.json（由「更新打折窗口資料」排程跟 data.json 一起產生）──
   async function boot() {
     const ts = Date.now();
     try {
       const r = await fetch("./kline.json?_=" + ts);
-      if (!r.ok) throw new Error("NO_KLINE_JSON");
+      if (!r.ok) throw new Error("HTTP " + r.status);
       const d = await r.json();
-      ST.mode = "prebuilt";
       ST.data = d;
       ST.stocks = d.stocks || [];
       const live = d.intraday && d.intraday.time;
@@ -998,44 +744,15 @@
         (live ? `<span class="live-dot"><i></i>盤中暫估 ${esc(live)}</span>` : `<span>· 產出 ${esc(gen)}</span>`) +
         (mk.score != null ? `<span>· 大盤恐慌度 <b>${mk.score}</b>（${esc(mk.tag || "")}）</span>` : "");
       $("foot").textContent = d.disclaimer || "";
-    } catch {
-      try {
-        const r2 = await fetch("./data.json?_=" + ts);
-        if (!r2.ok) throw new Error("HTTP " + r2.status);
-        const d2 = await r2.json();
-        ST.mode = "live_fallback";
-        ST.data = d2;
-        const mk = d2.market || {};
-        ST.stocks = (d2.stocks || []).map(s => {
-          const sp = Array.isArray(s.spark) ? s.spark : [];
-          const prev = sp.length >= 2 ? sp[sp.length - 2] : null;
-          const px = s.price != null ? s.price : (sp.length ? sp[sp.length - 1] : null);
-          const chg = (px != null && prev) ? round((px - prev) / prev * 100, 2) : null;
-          return {
-            code: s.code, name: s.name || s.code, tags: s.tags || [],
-            price: px, prev_close: prev, chg_pct: chg,
-            composite: s.composite, label: s.label, metric: s.metric,
-            metric_pctl: s.metric_pctl, per_fix: s.per_fix,
-            date: mk.date || "", flags: [], signals: [], patterns: [], candles: null,
-          };
-        });
-        const live = d2.intraday && d2.intraday.time;
-        $("sub").innerHTML =
-          `<span>資料日 ${esc(mk.date || "—")}</span>` +
-          (live ? `<span class="live-dot"><i></i>主站盤中 ${esc(live)}</span>` : "") +
-          (mk.score != null ? `<span>· 大盤恐慌度 <b>${mk.score}</b>（${esc(mk.tag || "")}）</span>` : "");
-        $("foot").textContent = "K 線與技術指標僅反映歷史價格與成交量狀態，非買賣訊號，亦不影響主站進場時機分數。非投資建議，決策與風險自負。";
-      } catch {
-        $("sub").innerHTML = `<span class="err">讀取資料失敗</span>`;
-        $("main").innerHTML = `<div class="empty">無法讀取 <code>kline.json</code> 或 <code>data.json</code>（本機預覽請用 <code>python -m http.server</code> 開啟）。</div>`;
-        return;
-      }
+    } catch (err) {
+      $("sub").innerHTML = `<span class="err">讀取資料失敗</span>`;
+      $("main").innerHTML = `<div class="empty">還讀不到 <code>kline.json</code>（${esc(err.message || "")}）。<br>它跟主頁資料一起由排程產生，下一次更新後就會出現。</div>`;
+      return;
     }
 
     const want = new URLSearchParams(location.search).get("code");
     if (want && ST.stocks.some(s => s.code === want)) ST.selected = want;
     $("toolbar").hidden = false;
-    updateModeBanner();
     renderToolbar();
     renderLayout();
   }

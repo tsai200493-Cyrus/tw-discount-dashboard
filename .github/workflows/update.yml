@@ -47,6 +47,14 @@ jobs:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}   # 在 repo Settings → Secrets 設定
         run: python scripts/build_data.py
 
+      # K 線頁的資料（docs/kline.json）：讀剛產生的 data.json 拿清單與配股校正，再抓日線算指標。
+      # 這步壞了不擋主站：data.json 照樣 commit，K 線頁只是停在上一版。
+      - name: 產生 docs/kline.json
+        continue-on-error: true
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: python scripts/build_kline.py
+
       # 恐慌度警鈴：跨過門檻才開 Issue，遲滯邏輯在 alert.py 裡
       # 盤中不叫：盤中分數會上下跳，叫了之後收盤又掉回去，鈴就白白用掉了（要跌回上膛線才會再叫）
       - name: 檢查恐慌度警鈴
@@ -74,6 +82,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rm -f alert_title.txt alert_body.md
           git add docs/data.json alert_state.json
+          [ -f docs/kline.json ] && git add docs/kline.json
           msg="chore: 更新打折窗口資料"
           [ "$LIVE" = "1" ] && msg="chore: 盤中暫估"
           git diff --staged --quiet || git commit -m "$msg [skip ci]"
