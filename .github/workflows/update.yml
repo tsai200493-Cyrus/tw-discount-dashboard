@@ -20,6 +20,7 @@ on:
       - "watchlist.txt"          # 加/刪股票就自動重算
       - "thesis.json"            # 改論點就重算（把新論點帶進 data.json）
       - "scripts/**"             # 改算法（build_data.py）就自動重算
+      - ".github/workflows/update.yml"   # 改排程本身也重跑一次，順便驗證改得對不對
 
 permissions:
   contents: write                # 允許把新的 data.json 推回 repo
@@ -86,5 +87,8 @@ jobs:
           msg="chore: 更新打折窗口資料"
           [ "$LIVE" = "1" ] && msg="chore: 盤中暫估"
           git diff --staged --quiet || git commit -m "$msg [skip ci]"
-          git pull --rebase -q origin main   # 定時器班次變多，跑的這一兩分鐘內你可能剛好推了東西
+          # 定時器班次變多，跑的這一兩分鐘內你可能剛好推了東西，或前一輪排程剛推了一版 data.json。
+          # 產出檔每次都是整份重算，撞到時一律留「這一輪剛算的」（rebase 時 theirs＝正在重放的這個 commit）。
+          # 2026-12-03 兩次推送相隔 2 分鐘，第二輪在這裡 rebase 衝突、新加的 00631L 沒推上去。
+          git pull --rebase -q -X theirs origin main
           git push
