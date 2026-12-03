@@ -668,6 +668,15 @@ def quality_fingerprint(code, fs=None):
 
 
 def build_stock(code, name, mkf, since=None, why=None):
+    # ETF（台股代號 00 開頭）沒有本益比、營收、財報：只抓價格，不評分。
+    # 不擋掉的話會被當成「本夢比」，還白打三支財報 API。這段只在網站版，skill 沒有。
+    if code.startswith("00"):
+        ps = price_series(code)
+        return {"code": code, "name": name, "price": ps["last"] if ps else None,
+                "spark": ps["spark"] if ps else None, "metric": None, "metric_val": None,
+                "metric_pctl": None, "val_cheap": None, "yoy": None, "revenue_history": None,
+                "quality": None, "margin": None, "per_fix": None, "fund": None,
+                "composite": None, "etf": True, "label": "ETF(不評分)"}
     default_start = (dt.date.today() - dt.timedelta(days=PER_DEFAULT_DAYS)).isoformat()
     rows = _get("TaiwanStockPER", code, min(since, default_start) if since else default_start)
     rows = sorted(rows, key=lambda x: x["date"]) if isinstance(rows, list) else []

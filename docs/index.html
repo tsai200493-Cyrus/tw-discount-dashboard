@@ -1736,6 +1736,8 @@ function detailHTML(s, prevScore){
   if(s.composite==null){
     const why= s.data_warn
       ? `估值資料異常，這次不給分數：${esc(s.data_warn)}。在對得上之前寧可沒數字，也不要給你一個錯的。`
+      : s.etf
+      ? `ETF — 沒有本益比和財報可評分。看上面的大盤恐慌度，技術面到 <a href="./kline.html?code=${encodeURIComponent(s.code)}">K 線頁</a> 看關卡。`
       : `${s.label||"本夢比"} — 無本益比可評分，屬新藥/夢股，請用賭注 size 對待。`;
     return `<div class="cgrid"><div>
         <div class="price"><div class="score n" style="color:var(--dream);font-size:52px">${s.data_warn?"資料異常":"不評分"}</div>
@@ -1877,7 +1879,7 @@ function sectionsHTML(Vf){
   if(shut.length) html+=`<section class="sec"><div class="sec-h"><span class="lbl">Pricey · 太貴 ${shut.length} 檔</span><h2>先不用看</h2>
       <p>低於 45 分。一列一檔，點開看細節。位階那條線越靠右＝越接近比較區間裡最貴的時候。</p></div>${ROWHEAD}<div class="rows">${shut.map(rowHTML).join("")}</div></section>`;
   if(dreams.length) html+=`<section class="sec"><div class="sec-h"><span class="lbl">Dream · 本夢比 ${dreams.length} 檔</span><h2>不評分</h2>
-      <p>沒有本益比可比（新藥、夢股），或估值資料對不上。只看股價，用賭注的大小對待。</p></div>${ROWHEAD}<div class="rows">${dreams.map(rowHTML).join("")}</div></section>`;
+      <p>沒有本益比可比（新藥、夢股、ETF），或估值資料對不上。只看股價；ETF 的技術面到 K 線頁看。</p></div>${ROWHEAD}<div class="rows">${dreams.map(rowHTML).join("")}</div></section>`;
   if(!html) html=`<section class="sec"><p class="label" style="padding:24px 0 0;border-top:1px solid var(--hair2)">這個題材目前清單裡沒有符合的股票。</p></section>`;
   return html;
 }
