@@ -14,6 +14,7 @@
     --open:#2f6d4f; --half:#946515; --shut:#9c3f37; --dream:#8a8478;
     --up:#c83e37; --down:#1f8a5b; --flat:#7c766b;
     --ma5:#d48c28; --ma20:#2e6ec8; --ma60:#8f4db8; --bb:#6a879e;
+    --lv-target:#7d4f8f; --lv-resist:#a8651a; --lv-recent:#5d6670; --lv-defend:#1f8a6b; --lv-last:#2d5b55;
     --serif:"Newsreader",Georgia,"Noto Serif TC",serif;
     --sans:"Work Sans",-apple-system,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   }
@@ -23,6 +24,7 @@
     --open:#5aa87d; --half:#d1a352; --shut:#d86c62; --dream:#8f887a;
     --up:#e0665e; --down:#4fb686; --flat:#9a9384;
     --ma5:#eab254; --ma20:#6aa4f4; --ma60:#be8ae0; --bb:#88a8c2;
+    --lv-target:#c39ad4; --lv-resist:#e0a258; --lv-recent:#a7b0ba; --lv-defend:#5cc4a2; --lv-last:#8fc4bc;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
@@ -159,6 +161,16 @@
   .note-fix{margin-top:12px;font-size:.76rem;color:var(--muted);background:var(--bg);
     border-left:2px solid var(--half);padding:7px 10px;border-radius:0 8px 8px 0}
 
+  /* 反彈／回檔關卡清單（跟圖上的帶狀同色） */
+  .lv-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .lv-list li{display:grid;grid-template-columns:4px 1fr;gap:10px;align-items:stretch}
+  .lv-list .bar{border-radius:2px;background:var(--c)}
+  .lv-list .t{font-size:.9rem;color:var(--ink)}
+  .lv-list .t b{color:var(--c);font-variant-numeric:tabular-nums;margin-right:6px}
+  .lv-list .w{font-size:.76rem;color:var(--muted)}
+  .lv-list .cur{color:var(--ink);font-weight:600}
+  .lv-note{margin-top:8px;font-size:.74rem;color:var(--muted)}
+
   .empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:.9rem}
   .err{color:var(--shut);font-weight:600}
   .foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
@@ -228,7 +240,7 @@
     q: "",
     range: 60,
     sub: "vol",
-    ov: { ma5: true, ma20: true, ma60: true, bb: false, sr: true },
+    ov: { ma5: true, ma20: true, ma60: true, bb: false, sr: false, lv: true },
     focus: null,
     chart: null,
   };
@@ -356,6 +368,17 @@
       const fixNote = cur.per_fix
         ? `<div class="note-fix">已套用配股校正：${esc(cur.per_fix.from)} 配股後股數 ×${Number(cur.per_fix.factor).toFixed(2)}，除權前 K 線與成交量已自動還原，避免假跳空與均線斷層。</div>`
         : "";
+      const lv = cur.levels;
+      const lvItems = (lv && lv.levels) ? lv.levels : [];
+      const lvHTML = lvItems.length ? `
+        <div class="sec-title">${lv.swing_high.date < lv.swing_low.date ? "反彈關卡" : "回檔關卡"}</div>
+        <ul class="lv-list">
+          ${lvItems.filter(x => x.hi >= cur.price).map(lvLi).join("")}
+          <li style="--c:var(--ink)"><span class="bar"></span><div class="t cur"><b>${fmt(cur.price)}</b>現價（${esc((cur.date || "").slice(5).replace("-", "/"))} 收盤）</div></li>
+          ${lvItems.filter(x => x.hi < cur.price).map(lvLi).join("")}
+        </ul>
+        <div class="lv-note">${esc(lv.from.slice(5).replace("-", "/"))} 起的波段：高點 ${fmt(lv.swing_high.price)}（${esc(lv.swing_high.date.slice(5).replace("-", "/"))}）、低點 ${fmt(lv.swing_low.price)}（${esc(lv.swing_low.date.slice(5).replace("-", "/"))}）。全部由實際成交價推出，不是預測。</div>`
+        : "";
       bodyInner = `
         <div class="ctrl">
           <div class="grp">
@@ -369,6 +392,7 @@
             <button type="button" class="cbtn ov-ma20 ${ST.ov.ma20 ? "on" : ""}" data-ov="ma20">MA20</button>
             <button type="button" class="cbtn ov-ma60 ${ST.ov.ma60 ? "on" : ""}" data-ov="ma60">MA60</button>
             <button type="button" class="cbtn ov-bb ${ST.ov.bb ? "on" : ""}" data-ov="bb">布林</button>
+            <button type="button" class="cbtn ${ST.ov.lv ? "on" : ""}" data-ov="lv">關卡</button>
             <button type="button" class="cbtn ${ST.ov.sr ? "on" : ""}" data-ov="sr">20日高低</button>
           </div>
         </div>
@@ -379,6 +403,8 @@
           <span>紅漲綠跌（台股） · 滑鼠移上或手指左右拖曳檢視每日 K 線與指標</span>
           <span><span style="color:var(--ma5)">━ MA5</span>　<span style="color:var(--ma20)">━ MA20</span>　<span style="color:var(--ma60)">━ MA60</span></span>
         </div>
+
+        ${lvHTML}
 
         <div class="grid6">
           <div class="mbox">
@@ -443,6 +469,15 @@
     if (cur.candles && cur.candles.length) drawChart(cur);
   }
 
+  // 關卡：kind → 顏色（清單與圖上的帶狀共用）
+  const LV_COLOR = { target: "var(--lv-target)", resist: "var(--lv-resist)", recent: "var(--lv-recent)",
+                     defend: "var(--lv-defend)", last: "var(--lv-last)", pullback: "var(--lv-defend)" };
+  const lvRange = x => x.lo === x.hi ? fmt(x.lo) : `${fmt(x.lo)}–${fmt(x.hi)}`;
+  function lvLi(x) {
+    return `<li style="--c:${LV_COLOR[x.kind] || "var(--muted)"}"><span class="bar"></span>
+      <div><div class="t"><b>${lvRange(x)}</b>${esc(x.label)}</div><div class="w">${esc(x.why)}</div></div></li>`;
+  }
+
   function readoutHTML(row, prevClose, ind) {
     const [d, o, h, l, c, v] = row;
     const pct = (prevClose && prevClose > 0) ? (c - prevClose) / prevClose * 100 : null;
@@ -491,6 +526,8 @@
         pMin = Math.min(pMin, ind.bbLo[gi]); pMax = Math.max(pMax, ind.bbUp[gi]);
       }
     }
+    const lvs = (ST.ov.lv && stock.levels && stock.levels.levels) ? stock.levels.levels : [];
+    for (const x of lvs) { pMin = Math.min(pMin, x.lo); pMax = Math.max(pMax, x.hi); }
     const padP = (pMax - pMin) * 0.07 || 1;
     pMin -= padP; pMax += padP;
     const pSpan = pMax - pMin || 1;
@@ -513,6 +550,38 @@
       const yHi = Y(stock.resistance_20), yLo = Y(stock.support_20);
       srSVG += `<line x1="${padL}" y1="${yHi.toFixed(1)}" x2="${W - padR}" y2="${yHi.toFixed(1)}" stroke="var(--up)" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.55"/>`;
       srSVG += `<line x1="${padL}" y1="${yLo.toFixed(1)}" x2="${W - padR}" y2="${yLo.toFixed(1)}" stroke="var(--down)" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.55"/>`;
+    }
+
+    // 關卡：區間畫淡色帶＋上下虛線，單一價位畫一條虛線；右緣標名稱與價位（太近就往下錯開）
+    let lvSVG = "", lvTags = "";
+    if (lvs.length) {
+      const tags = [];
+      for (const x of lvs) {
+        const col = LV_COLOR[x.kind] || "var(--muted)";
+        const yHi = Y(x.hi), yLo = Y(x.lo);
+        if (x.hi > x.lo) {
+          lvSVG += `<rect x="${padL}" y="${yHi.toFixed(1)}" width="${iw}" height="${Math.max(1, yLo - yHi).toFixed(1)}" fill="${col}" opacity="0.13"/>`;
+          lvSVG += `<line x1="${padL}" y1="${yLo.toFixed(1)}" x2="${W - padR}" y2="${yLo.toFixed(1)}" stroke="${col}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.85"/>`;
+        }
+        lvSVG += `<line x1="${padL}" y1="${yHi.toFixed(1)}" x2="${W - padR}" y2="${yHi.toFixed(1)}" stroke="${col}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.85"/>`;
+        tags.push({ y: yHi - 3, col, text: `${x.label} ${lvRange(x)}` });
+      }
+      tags.sort((a, b) => a.y - b.y);
+      let lastY = -Infinity;
+      for (const t of tags) {
+        t.y = Math.max(t.y, lastY + 12, padT + 9);
+        lastY = t.y;
+        lvTags += `<text x="${W - padR - 4}" y="${t.y.toFixed(1)}" font-size="10.5" font-weight="600" fill="${t.col}" text-anchor="end" paint-order="stroke" stroke="var(--card)" stroke-width="3">${esc(t.text)}</text>`;
+      }
+      // 波段高低點：落在目前顯示範圍內才標
+      const sw = stock.levels;
+      for (const [p, isHigh] of [[sw.swing_high, true], [sw.swing_low, false]]) {
+        const j = win.findIndex(r => r[0] === p.date);
+        if (j < 0) continue;
+        const yy = Y(p.price) + (isHigh ? -6 : 13);
+        const anchor = j < n * 0.15 ? "start" : j > n * 0.85 ? "end" : "middle";
+        lvTags += `<text x="${X(j).toFixed(1)}" y="${yy.toFixed(1)}" font-size="10.5" font-weight="600" fill="var(--ink2)" text-anchor="${anchor}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${esc(p.date.slice(5).replace("-", "/"))} ${isHigh ? "高點" : "低點"} ${fmt(p.price)}</text>`;
+      }
     }
 
     let bbSVG = "";
@@ -636,7 +705,7 @@
 
     const hit = `<rect class="khit" x="${padL}" y="${padT}" width="${iw}" height="${subTop + subH - padT}" fill="transparent" style="cursor:crosshair;touch-action:none"/>`;
 
-    $("ksvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(stock.name)} K線圖">${grid}${srSVG}${bbSVG}${bars}${maSVG}${subSVG}${xAxis}${cross}${hit}</svg>`;
+    $("ksvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(stock.name)} K線圖">${grid}${lvSVG}${srSVG}${bbSVG}${bars}${maSVG}${lvTags}${subSVG}${xAxis}${cross}${hit}</svg>`;
 
     ST.chart = {
       n, offset, win, candles, ind, X, Y,

@@ -163,6 +163,102 @@ def detect_patterns(rows: list[dict[str, Any]]) -> list[str]:
     return patterns
 
 
+def _md(d: str) -> str:
+    """2026-11-20 → 11/20"""
+    return f"{int(d[5:7])}/{int(d[8:10])}"
+
+
+def key_levels(rows: list[dict[str, Any]], lookback: int = 60) -> dict[str, Any] | None:
+    """反彈／回檔關卡：從近 lookback 根日 K 的價格結構找出畫在圖上的幾條線。
+
+    全部由實際成交價推出來（波段高低點、還沒補的跳空缺口、近幾天的高低），
+    不是預測，也不進任何分數。每一條都附「為什麼是這個價」讓人自己判斷。
+    """
+    w = rows[-lookback:]
+    if len(w) < 20:
+        return None
+    hi = [r["high"] for r in w]
+    lo = [r["low"] for r in w]
+    dates = [r["date"] for r in w]
+    close = w[-1]["close"]
+    n = len(w)
+
+    ih = max(range(n), key=lambda i: hi[i])
+    il = min(range(n), key=lambda i: lo[i])
+    swing_high = {"date": dates[ih], "price": round(hi[ih], 2)}
+    swing_low = {"date": dates[il], "price": round(lo[il], 2)}
+
+    # 跳空缺口：只留還沒被後面 K 棒補滿的那一段
+    down_gaps: list[dict[str, Any]] = []   # 價格上方的壓力
+    up_gaps: list[dict[str, Any]] = []     # 價格下方的支撐
+    for i in range(1, n):
+        if hi[i] < lo[i - 1]:
+            top = lo[i - 1]
+            bot = max([hi[i]] + hi[i + 1:])
+            if bot < top:
+                down_gaps.append({"lo": bot, "hi": top, "i": i})
+        elif lo[i] > hi[i - 1]:
+            bot = hi[i - 1]
+            top = min([lo[i]] + lo[i + 1:])
+            if top > bot:
+                up_gaps.append({"lo": bot, "hi": top, "i": i})
+
+    levels: list[dict[str, Any]] = []
+
+    def add(kind: str, label: str, a: float, b: float, why: str) -> None:
+        levels.append({"kind": kind, "label": label, "lo": round(min(a, b), 2), "hi": round(max(a, b), 2), "why": why})
+
+    # ① 主要停利區（跌後反彈）／回檔支撐（漲後回檔）：61.8% 黃金比例＋最靠近它的波段轉折
+    span = hi[ih] - lo[il]
+    if span > 0:
+        if ih < il:
+            fib = lo[il] + 0.618 * span
+            pivots = [i for i in range(ih + 1, il) if all(hi[i] > hi[j] for j in range(max(0, i - 2), min(n, i + 3)) if j != i)]
+            if fib > close:
+                if pivots:
+                    p = min(pivots, key=lambda i: abs(hi[i] - fib))
+                    add("target", "主要停利區", hi[p], fib,
+                        f"{_md(dates[p])} 反彈高點 {hi[p]:.2f} 與 61.8% 回升位 {fib:.2f}")
+                else:
+                    add("target", "主要停利區", fib, fib, f"{_md(dates[ih])} 高點到 {_md(dates[il])} 低點的 61.8% 回升位")
+        else:
+            fib = hi[ih] - 0.618 * span
+            if fib < close:
+                add("pullback", "回檔支撐", fib, fib, f"{_md(dates[il])} 低點到 {_md(dates[ih])} 高點的 61.8% 回檔位")
+
+    # ② 第一壓力：上方最近一個還沒補的向下缺口
+    above = [g for g in down_gaps if g["lo"] > close]
+    if above:
+        g = min(above, key=lambda g: g["lo"])
+        add("resist", "第一壓力", g["lo"], g["hi"],
+            f"{_md(dates[g['i'] - 1])}→{_md(dates[g['i']])} 向下跳空缺口，還沒回補")
+
+    # ③ 近期高點：近 5 日最高價（收盤還沒站上才列）
+    i5 = max(range(n - 5, n), key=lambda i: hi[i])
+    if hi[i5] > close:
+        add("recent", "近期高點", hi[i5], hi[i5],
+            f"{_md(dates[i5])} {'盤中觸及，收盤未站上' if i5 == n - 1 else '近 5 日最高'}")
+
+    # ④ 防守區＋最後防線：下方最近一個還沒補的向上缺口，與缺口前兩根整理 K 的最低價
+    below = [g for g in up_gaps if g["hi"] < close]
+    if below:
+        g = max(below, key=lambda g: g["hi"])
+        add("defend", "防守區", g["lo"], g["hi"],
+            f"{_md(dates[g['i']])} 向上跳空，{g['lo']:.2f} 為下緣")
+        k0 = max(0, g["i"] - 2)
+        kl = min(range(k0, g["i"]), key=lambda i: lo[i])
+        if lo[kl] < g["lo"]:
+            add("last", "最後防線", lo[kl], lo[kl],
+                f"{_md(dates[k0])}–{_md(dates[g['i'] - 1])} 整理區的最低價")
+    else:
+        i10 = min(range(max(0, n - 10), n), key=lambda i: lo[i])
+        if lo[i10] < close:
+            add("last", "最後防線", lo[i10], lo[i10], f"近 10 日最低（{_md(dates[i10])}）")
+
+    levels.sort(key=lambda x: -x["hi"])
+    return {"from": dates[0], "swing_high": swing_high, "swing_low": swing_low, "levels": levels}
+
+
 def analyze_technical(price_rows: list[dict[str, Any]], keep_days: int = 150) -> dict[str, Any] | None:
     """
     price_rows: 依日期由舊到新排序的日線資料，每筆需含
@@ -369,4 +465,5 @@ def analyze_technical(price_rows: list[dict[str, Any]], keep_days: int = 150) ->
         "flags": flags,
         "candles": candles,
         "series": series,
+        "levels": key_levels(norm),
     }
