@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T04:32:03+00:00",
+  "generated_at": "2026-12-10T05:02:43+00:00",
   "market": {
     "score": 83,
     "tag": "極度恐慌(罕見)",
-    "close": 39089,
+    "close": 39096,
     "bias": -12.5,
     "dd": -21.5,
     "vol": 58.8,
@@ -364,9 +364,9 @@
     {
       "code": "6669",
       "name": "緯穎",
-      "price": 1470.0,
+      "price": 1480.0,
       "metric": "per",
-      "metric_val": 12.97,
+      "metric_val": 13.06,
       "metric_pctl": 18,
       "metric_min": 5.0,
       "metric_median": 17.7,
@@ -624,7 +624,7 @@
         1440.0,
         1505.0,
         1485.0,
-        1470.0
+        1480.0
       ],
       "quality": {
         "score": 81,
@@ -649,7 +649,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 12.97,
+        "metric_val": 13.06,
         "metric_pctl": 17,
         "metric_min": 5.0,
         "metric_median": 17.8,
@@ -673,9 +673,9 @@
     {
       "code": "2382",
       "name": "廣達",
-      "price": 269.5,
+      "price": 270.0,
       "metric": "per",
-      "metric_val": 10.99,
+      "metric_val": 11.01,
       "metric_pctl": 25,
       "metric_min": 8.6,
       "metric_median": 15.9,
@@ -933,7 +933,7 @@
         262.0,
         266.5,
         268.5,
-        269.5
+        270.0
       ],
       "quality": {
         "score": 75,
@@ -958,7 +958,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 10.99,
+        "metric_val": 11.01,
         "metric_pctl": 6,
         "metric_min": 9.4,
         "metric_median": 16.8,
@@ -981,9 +981,9 @@
     {
       "code": "3037",
       "name": "欣興",
-      "price": 681.0,
+      "price": 677.0,
       "metric": "per",
-      "metric_val": 35.25,
+      "metric_val": 35.04,
       "metric_pctl": 68,
       "metric_min": 6.4,
       "metric_median": 26.6,
@@ -1241,7 +1241,7 @@
         710.0,
         677.0,
         670.0,
-        681.0
+        677.0
       ],
       "quality": {
         "score": 54,
@@ -1266,7 +1266,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 35.25,
+        "metric_val": 35.04,
         "metric_pctl": 70,
         "metric_min": 6.4,
         "metric_median": 25.2,
@@ -1289,7 +1289,7 @@
     {
       "code": "3481",
       "name": "群創",
-      "price": 34.05,
+      "price": 34.2,
       "metric": "pbr",
       "metric_val": 1.16,
       "metric_pctl": 88,
@@ -1549,7 +1549,7 @@
         32.9,
         34.05,
         32.9,
-        34.05
+        34.2
       ],
       "quality": {
         "score": 5,
@@ -1597,9 +1597,9 @@
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3775.0,
+      "price": 3830.0,
       "metric": "per",
-      "metric_val": 60.72,
+      "metric_val": 61.61,
       "metric_pctl": 91,
       "metric_min": 6.8,
       "metric_median": 19.9,
@@ -1857,7 +1857,7 @@
         3725.0,
         3775.0,
         3605.0,
-        3775.0
+        3830.0
       ],
       "quality": {
         "score": 97,
@@ -1882,7 +1882,7 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "per",
-        "metric_val": 60.72,
+        "metric_val": 61.61,
         "metric_pctl": 94,
         "metric_min": 6.8,
         "metric_median": 21.8,
@@ -1905,9 +1905,9 @@
     {
       "code": "2408",
       "name": "南亞科",
-      "price": 331.5,
+      "price": 327.5,
       "metric": "pbr",
-      "metric_val": 2.78,
+      "metric_val": 2.75,
       "metric_pctl": 79,
       "metric_min": 0.48,
       "metric_median": 1.2,
@@ -2165,7 +2165,7 @@
         334.0,
         328.5,
         314.5,
-        331.5
+        327.5
       ],
       "quality": {
         "score": 0,
@@ -2190,7 +2190,7 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "pbr",
-        "metric_val": 2.78,
+        "metric_val": 2.75,
         "metric_pctl": 76,
         "metric_min": 0.42,
         "metric_median": 1.68,
@@ -2523,9 +2523,9 @@
     {
       "code": "1815",
       "name": "富喬",
-      "price": 115.5,
+      "price": 115.0,
       "metric": "pbr",
-      "metric_val": 4.88,
+      "metric_val": 4.86,
       "metric_pctl": 85,
       "metric_min": 0.65,
       "metric_median": 1.51,
@@ -2783,7 +2783,7 @@
         113.0,
         113.5,
         110.0,
-        115.5
+        115.0
       ],
       "quality": {
         "score": 10,
@@ -2808,7 +2808,7 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "pbr",
-        "metric_val": 4.88,
+        "metric_val": 4.86,
         "metric_pctl": 96,
         "metric_min": 0.51,
         "metric_median": 0.9,
@@ -3432,9 +3432,9 @@
     {
       "code": "3030",
       "name": "德律",
-      "price": 216.5,
+      "price": 217.0,
       "metric": "per",
-      "metric_val": 15.69,
+      "metric_val": 15.73,
       "metric_pctl": 51,
       "metric_min": 7.6,
       "metric_median": 15.7,
@@ -3692,7 +3692,7 @@
         209.0,
         214.5,
         210.5,
-        216.5
+        217.0
       ],
       "quality": {
         "score": 88,
@@ -3725,10 +3725,10 @@
     {
       "code": "3563",
       "name": "牧德",
-      "price": 550.0,
+      "price": 552.0,
       "metric": "per",
-      "metric_val": 29.49,
-      "metric_pctl": 45,
+      "metric_val": 29.59,
+      "metric_pctl": 46,
       "metric_min": 6.6,
       "metric_median": 31.8,
       "metric_max": 196.8,
@@ -3736,7 +3736,7 @@
       "metric_cov": 100,
       "metric_n": 1211,
       "metric_since": null,
-      "val_cheap": 55,
+      "val_cheap": 54,
       "yoy": 77.5,
       "revenue_history": [
         {
@@ -3985,7 +3985,7 @@
         538.0,
         568.0,
         540.0,
-        550.0
+        552.0
       ],
       "quality": {
         "score": 75,
@@ -4018,9 +4018,9 @@
     {
       "code": "2383",
       "name": "台光電",
-      "price": 4000.0,
+      "price": 4010.0,
       "metric": "per",
-      "metric_val": 42.85,
+      "metric_val": 42.96,
       "metric_pctl": 83,
       "metric_min": 7.6,
       "metric_median": 23.2,
@@ -4278,7 +4278,7 @@
         4025.0,
         3980.0,
         3915.0,
-        4000.0
+        4010.0
       ],
       "quality": {
         "score": 95,
@@ -4303,7 +4303,7 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "per",
-        "metric_val": 42.85,
+        "metric_val": 42.96,
         "metric_pctl": 93,
         "metric_min": 6.9,
         "metric_median": 14.8,
@@ -4326,9 +4326,9 @@
     {
       "code": "2303",
       "name": "聯電",
-      "price": 88.7,
+      "price": 88.5,
       "metric": "per",
-      "metric_val": 13.11,
+      "metric_val": 13.08,
       "metric_pctl": 70,
       "metric_min": 5.8,
       "metric_median": 11.7,
@@ -4586,7 +4586,7 @@
         87.1,
         88.9,
         86.5,
-        88.7
+        88.5
       ],
       "quality": {
         "score": 70,
@@ -4619,9 +4619,9 @@
     {
       "code": "3105",
       "name": "穩懋",
-      "price": 568.0,
+      "price": 565.0,
       "metric": "pbr",
-      "metric_val": 5.32,
+      "metric_val": 5.29,
       "metric_pctl": 97,
       "metric_min": 0.83,
       "metric_median": 1.99,
@@ -4879,7 +4879,7 @@
         526.0,
         578.0,
         561.0,
-        568.0
+        565.0
       ],
       "quality": {
         "score": 24,
@@ -4912,9 +4912,9 @@
     {
       "code": "3017",
       "name": "奇鋐",
-      "price": 2575.0,
+      "price": 2565.0,
       "metric": "per",
-      "metric_val": 28.46,
+      "metric_val": 28.35,
       "metric_pctl": 47,
       "metric_min": 9.3,
       "metric_median": 29.1,
@@ -5172,7 +5172,7 @@
         2570.0,
         2615.0,
         2545.0,
-        2575.0
+        2565.0
       ],
       "quality": {
         "score": 86,
@@ -5205,9 +5205,9 @@
     {
       "code": "8069",
       "name": "元太",
-      "price": 137.5,
+      "price": 137.0,
       "metric": "per",
-      "metric_val": 15.43,
+      "metric_val": 15.37,
       "metric_pctl": 7,
       "metric_min": 13.4,
       "metric_median": 25.7,
@@ -5465,7 +5465,7 @@
         119.0,
         127.0,
         135.0,
-        137.5
+        137.0
       ],
       "quality": {
         "score": 72,
@@ -5498,9 +5498,9 @@
     {
       "code": "1519",
       "name": "華城",
-      "price": 495.0,
+      "price": 496.5,
       "metric": "per",
-      "metric_val": 32.33,
+      "metric_val": 32.43,
       "metric_pctl": 21,
       "metric_min": 18.2,
       "metric_median": 40.7,
@@ -5758,7 +5758,7 @@
         512.0,
         509.0,
         492.5,
-        495.0
+        496.5
       ],
       "quality": {
         "score": 75,
@@ -5791,9 +5791,9 @@
     {
       "code": "1513",
       "name": "中興電",
-      "price": 138.0,
+      "price": 138.5,
       "metric": "per",
-      "metric_val": 15.0,
+      "metric_val": 15.06,
       "metric_pctl": 23,
       "metric_min": 8.8,
       "metric_median": 20.3,
@@ -6051,7 +6051,7 @@
         135.0,
         138.5,
         136.5,
-        138.0
+        138.5
       ],
       "quality": {
         "score": 73,
@@ -6084,9 +6084,9 @@
     {
       "code": "1503",
       "name": "士電",
-      "price": 162.0,
+      "price": 162.5,
       "metric": "per",
-      "metric_val": 21.45,
+      "metric_val": 21.52,
       "metric_pctl": 27,
       "metric_min": 14.1,
       "metric_median": 28.5,
@@ -6344,7 +6344,7 @@
         158.0,
         162.0,
         160.0,
-        162.0
+        162.5
       ],
       "quality": {
         "score": 41,
@@ -6377,9 +6377,9 @@
     {
       "code": "2449",
       "name": "京元電",
-      "price": 180.0,
+      "price": 179.5,
       "metric": "per",
-      "metric_val": 23.9,
+      "metric_val": 23.84,
       "metric_pctl": 76,
       "metric_min": 5.2,
       "metric_median": 17.4,
@@ -6637,7 +6637,7 @@
         181.0,
         176.5,
         176.5,
-        180.0
+        179.5
       ],
       "quality": {
         "score": 79,
@@ -6670,9 +6670,9 @@
     {
       "code": "6239",
       "name": "力成",
-      "price": 207.5,
+      "price": 206.5,
       "metric": "per",
-      "metric_val": 17.71,
+      "metric_val": 17.62,
       "metric_pctl": 71,
       "metric_min": 5.3,
       "metric_median": 12.9,
@@ -6930,7 +6930,7 @@
         199.5,
         205.5,
         202.0,
-        207.5
+        206.5
       ],
       "quality": {
         "score": 70,
@@ -6963,7 +6963,7 @@
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "price": 24.77,
+      "price": 24.75,
       "spark": [
         36.64,
         37.84,
@@ -7029,7 +7029,7 @@
         24.7,
         24.68,
         24.15,
-        24.77
+        24.75
       ],
       "metric": null,
       "metric_val": null,
@@ -7057,7 +7057,7 @@
     "market": 0.35
   },
   "intraday": {
-    "time": "12:30"
+    "time": "13:00"
   },
   "disclaimer": "溫度計不是買賣訊號。沒有模型能可靠擇時；它只給情境傾向。非投資建議，決策與風險自負。"
 }
