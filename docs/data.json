@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T06:06:47+00:00",
+  "generated_at": "2026-12-10T00:35:18+00:00",
   "market": {
     "score": 85,
     "tag": "極度恐慌(罕見)",
@@ -8,7 +8,7 @@
     "dd": -22.5,
     "vol": 59.0,
     "date": "2026-12-09",
-    "margin_note": "融資餘額 4291 億 · 近一年位階 35%（3247–6533） · 近一月 -20%"
+    "margin_note": "融資餘額 4292 億 · 近一年位階 35%（3267–6533） · 近一月 -21%"
   },
   "prev": {
     "date": "2026-12-08",
@@ -65,7 +65,7 @@
       "metric_max": 34.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 56,
       "yoy": 59.7,
@@ -373,7 +373,7 @@
       "metric_max": 38.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 81,
       "yoy": 77.1,
@@ -682,7 +682,7 @@
       "metric_max": 35.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 75,
       "yoy": 91.9,
@@ -990,7 +990,7 @@
       "metric_max": 213.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 33,
       "yoy": 71.1,
@@ -1298,7 +1298,7 @@
       "metric_max": 2.5,
       "metric_why": "區間內只有 54% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 54,
-      "metric_n": 1190,
+      "metric_n": 1189,
       "metric_since": null,
       "val_cheap": 12,
       "yoy": 1.4,
@@ -1606,7 +1606,7 @@
       "metric_max": 87.3,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 11,
       "yoy": 5.8,
@@ -1914,7 +1914,7 @@
       "metric_max": 8.11,
       "metric_why": "區間內只有 48% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 48,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 22,
       "yoy": 365.4,
@@ -2223,16 +2223,11 @@
       "metric_max": 93.6,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 30,
-      "yoy": 30.1,
+      "yoy": 42.4,
       "revenue_history": [
-        {
-          "ym": "2023-11",
-          "rev": 336.5,
-          "yoy": -5.8
-        },
         {
           "ym": "2023-12",
           "rev": 317.0,
@@ -2407,6 +2402,11 @@
           "ym": "2026-10",
           "rev": 746.7,
           "yoy": 30.1
+        },
+        {
+          "ym": "2026-11",
+          "rev": 719.6,
+          "yoy": 42.4
         }
       ],
       "spark": [
@@ -2494,9 +2494,9 @@
         "drop": false
       },
       "per_fix": null,
-      "fund": 81,
-      "composite": 62,
-      "label": "普通（中性）",
+      "fund": 96,
+      "composite": 66,
+      "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
         "metric_val": 31.23,
@@ -2510,7 +2510,7 @@
         "metric_since": "2020-04-01",
         "since_why": "營益率中位數2018~19約7%→2020Q2起約11%且沒掉回8%以下；2025的AI台階(16%)才6季太年輕不採用",
         "val_cheap": 24,
-        "composite": 60,
+        "composite": 63,
         "label": "普通（中性）"
       },
       "thesis": "<b>本業：電源與散熱</b>——把電從插座送進晶片的那一整段（伺服器電源 PSU、高壓直流 HVDC、機櫃液冷），另外還有電動車動力、工業與樓宇自動化。<br>AI 已經是主力而不是題材：2026Q1 AI 相關約占營收四成（電源 ~30%、散熱 ~9%），AI 伺服器電源市占約 5–6 成；±400V 下半年量產、800V 2027 放量。<br>⚠ 它是<b>賣鏟子的</b>——資料中心繼續蓋就有單，不用賭哪家 CSP 贏。代價是這件事人人都知道，估值很難便宜。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
@@ -2532,16 +2532,11 @@
       "metric_max": 7.5,
       "metric_why": "區間內只有 63% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 63,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 18,
-      "yoy": 85.6,
+      "yoy": 89.0,
       "revenue_history": [
-        {
-          "ym": "2023-11",
-          "rev": 2.4,
-          "yoy": -26.8
-        },
         {
           "ym": "2023-12",
           "rev": 2.0,
@@ -2716,6 +2711,11 @@
           "ym": "2026-10",
           "rev": 10.5,
           "yoy": 85.6
+        },
+        {
+          "ym": "2026-11",
+          "rev": 10.8,
+          "yoy": 89.0
         }
       ],
       "spark": [
@@ -2840,16 +2840,11 @@
       "metric_max": 56.98,
       "metric_why": "區間內只有 30% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 30,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 19,
-      "yoy": 388.1,
+      "yoy": 357.3,
       "revenue_history": [
-        {
-          "ym": "2023-11",
-          "rev": 0.2,
-          "yoy": -67.0
-        },
         {
           "ym": "2023-12",
           "rev": 0.3,
@@ -3024,6 +3019,11 @@
           "ym": "2026-10",
           "rev": 3.9,
           "yoy": 388.1
+        },
+        {
+          "ym": "2026-11",
+          "rev": 4.1,
+          "yoy": 357.3
         }
       ],
       "spark": [
@@ -3144,11 +3144,11 @@
       "metric_val": 27.73,
       "metric_pctl": 55,
       "metric_min": 13.6,
-      "metric_median": 26.0,
+      "metric_median": 26.1,
       "metric_max": 88.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 45,
       "yoy": 108.6,
@@ -3437,11 +3437,11 @@
       "metric_val": 15.26,
       "metric_pctl": 47,
       "metric_min": 7.6,
-      "metric_median": 15.6,
+      "metric_median": 15.7,
       "metric_max": 39.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 53,
       "yoy": 31.8,
@@ -3727,14 +3727,14 @@
       "name": "牧德",
       "price": 540.0,
       "metric": "per",
-      "metric_val": 28.96,
+      "metric_val": 28.95,
       "metric_pctl": 45,
       "metric_min": 6.6,
-      "metric_median": 31.8,
+      "metric_median": 31.9,
       "metric_max": 196.8,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 55,
       "yoy": 77.5,
@@ -4027,7 +4027,7 @@
       "metric_max": 131.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 18,
       "yoy": 226.1,
@@ -4329,15 +4329,15 @@
       "price": 86.5,
       "metric": "per",
       "metric_val": 12.78,
-      "metric_pctl": 63,
+      "metric_pctl": 64,
       "metric_min": 5.8,
       "metric_median": 11.7,
       "metric_max": 44.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
-      "val_cheap": 37,
+      "val_cheap": 36,
       "yoy": 17.5,
       "revenue_history": [
         {
@@ -4628,7 +4628,7 @@
       "metric_max": 6.3,
       "metric_why": "區間內只有 80% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 80,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 3,
       "yoy": 29.8,
@@ -4914,14 +4914,14 @@
       "name": "奇鋐",
       "price": 2545.0,
       "metric": "per",
-      "metric_val": 28.14,
+      "metric_val": 28.13,
       "metric_pctl": 46,
       "metric_min": 9.3,
       "metric_median": 29.1,
       "metric_max": 60.2,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 54,
       "yoy": 38.8,
@@ -5214,7 +5214,7 @@
       "metric_max": 52.3,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 95,
       "yoy": 61.8,
@@ -5507,7 +5507,7 @@
       "metric_max": 96.8,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 80,
       "yoy": -15.4,
@@ -5793,23 +5793,18 @@
       "name": "中興電",
       "price": 136.5,
       "metric": "per",
-      "metric_val": 14.83,
-      "metric_pctl": 23,
+      "metric_val": 14.84,
+      "metric_pctl": 22,
       "metric_min": 8.8,
       "metric_median": 20.3,
       "metric_max": 66.0,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
-      "val_cheap": 77,
-      "yoy": 18.2,
+      "val_cheap": 78,
+      "yoy": 8.4,
       "revenue_history": [
-        {
-          "ym": "2023-11",
-          "rev": 18.3,
-          "yoy": 14.1
-        },
         {
           "ym": "2023-12",
           "rev": 20.2,
@@ -5984,6 +5979,11 @@
           "ym": "2026-10",
           "rev": 26.2,
           "yoy": 18.2
+        },
+        {
+          "ym": "2026-11",
+          "rev": 25.2,
+          "yoy": 8.4
         }
       ],
       "spark": [
@@ -6071,8 +6071,8 @@
         "drop": false
       },
       "per_fix": null,
-      "fund": 67,
-      "composite": 77,
+      "fund": 55,
+      "composite": 75,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：重電——氣體絕緣開關（GIS）為主</b>，也做變壓器與工程；另有氫能等新事業。同題材還有華城、士電，差別是<b>中興電主要吃台灣內需（台電）</b>，華城吃美國。<br>賭台電強韌電網計畫（約 5,600 億，另新增配電升級預算）把訂單排滿，再加上資料中心、半導體廠的用電。重電在手訂單 431 億（2026Q1 底）；2026Q2 營收 75 億、毛利率 28.4%、營益率 20.1%、單季 EPS 2.56，9 月月營收年增 11%。<br>⚠ <b>客戶高度集中在台電</b>，訂單與付款節奏跟著台電預算和工程進度走。美國單（約 1,900 萬美元）與半導體廠認證都還在起步，先別算進主軸；氫能也還看不到具體營運數字。<br>⚠ 在手訂單是 2026 年 4 月的數字，Q3 法說內容還沒查到。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -6086,14 +6086,14 @@
       "name": "士電",
       "price": 160.0,
       "metric": "per",
-      "metric_val": 21.2,
+      "metric_val": 21.19,
       "metric_pctl": 26,
       "metric_min": 14.1,
       "metric_median": 28.5,
       "metric_max": 76.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 74,
       "yoy": 16.4,
@@ -6386,7 +6386,7 @@
       "metric_max": 47.6,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 25,
       "yoy": 35.8,
@@ -6672,14 +6672,14 @@
       "name": "力成",
       "price": 202.0,
       "metric": "per",
-      "metric_val": 17.23,
+      "metric_val": 17.24,
       "metric_pctl": 69,
       "metric_min": 5.3,
       "metric_median": 12.9,
       "metric_max": 45.1,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1210,
       "metric_since": null,
       "val_cheap": 31,
       "yoy": 28.8,
@@ -7056,8 +7056,6 @@
     "fund": 0.25,
     "market": 0.35
   },
-  "intraday": {
-    "time": "13:33"
-  },
+  "intraday": null,
   "disclaimer": "溫度計不是買賣訊號。沒有模型能可靠擇時；它只給情境傾向。非投資建議，決策與風險自負。"
 }
