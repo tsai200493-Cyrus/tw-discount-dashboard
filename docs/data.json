@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T03:04:31+00:00",
+  "generated_at": "2026-12-11T03:32:11+00:00",
   "market": {
     "score": 89,
     "tag": "極度恐慌(罕見)",
-    "close": 36913,
-    "bias": -17.3,
-    "dd": -25.9,
+    "close": 36944,
+    "bias": -17.2,
+    "dd": -25.8,
     "vol": 60.3,
     "date": "2026-12-11",
     "margin_note": "融資餘額 4334 億 · 近一年位階 37%（3267–6533） · 近一月 -19%"
@@ -65,9 +65,9 @@
       "metric_max": 34.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 56,
+      "val_cheap": 62,
       "yoy": 63.5,
       "revenue_history": [
         {
@@ -252,7 +252,6 @@
         }
       ],
       "spark": [
-        2410.0,
         2460.0,
         2470.0,
         2465.0,
@@ -338,7 +337,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 77,
+      "composite": 81,
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
@@ -349,7 +348,7 @@
         "metric_max": 34.9,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 595,
+        "metric_n": 596,
         "metric_since": "2024-07-01",
         "since_why": "先進製程定價權，營益率自2024Q3階梯推升 42.6%→59.3%",
         "val_cheap": 92,
@@ -365,16 +364,16 @@
     {
       "code": "6669",
       "name": "緯穎",
-      "price": 1410.0,
+      "price": 1420.0,
       "metric": "per",
-      "metric_val": 12.44,
+      "metric_val": 12.53,
       "metric_pctl": 15,
       "metric_min": 5.0,
       "metric_median": 17.7,
       "metric_max": 38.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 85,
       "yoy": 77.1,
@@ -561,7 +560,6 @@
         }
       ],
       "spark": [
-        2565.0,
         2490.0,
         2340.0,
         2325.0,
@@ -626,7 +624,7 @@
         1505.0,
         1485.0,
         1480.0,
-        1410.0
+        1420.0
       ],
       "quality": {
         "score": 81,
@@ -651,18 +649,18 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 12.44,
-        "metric_pctl": 14,
+        "metric_val": 12.53,
+        "metric_pctl": 15,
         "metric_min": 5.0,
         "metric_median": 17.8,
         "metric_max": 38.5,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 1877,
+        "metric_n": 1878,
         "metric_since": "2019-03-01",
         "since_why": "上市起用全部歷史；AI帶來的是營收規模(5.5倍)不是營益率(4%→6~8%)，沒有新台階",
-        "val_cheap": 83,
-        "composite": 88,
+        "val_cheap": 85,
+        "composite": 90,
         "label": "時機佳（便宜＋恐慌）"
       },
       "thesis": "AI 伺服器液冷 ＋ 北美 CSP 大客戶 ODM 卡位，交期與整機驗證是門檻。",
@@ -684,7 +682,7 @@
       "metric_max": 35.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 79,
       "yoy": 91.9,
@@ -871,7 +869,6 @@
         }
       ],
       "spark": [
-        345.0,
         347.5,
         328.0,
         342.0,
@@ -957,7 +954,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 84,
+      "composite": 88,
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
@@ -968,7 +965,7 @@
         "metric_max": 35.5,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 951,
+        "metric_n": 952,
         "metric_since": "2023-01-01",
         "since_why": "成長主軸從NB轉AI伺服器，營益率1.8%→4.4%",
         "val_cheap": 95,
@@ -984,18 +981,18 @@
     {
       "code": "3037",
       "name": "欣興",
-      "price": 671.0,
+      "price": 604.0,
       "metric": "per",
-      "metric_val": 34.73,
-      "metric_pctl": 68,
+      "metric_val": 31.26,
+      "metric_pctl": 62,
       "metric_min": 6.4,
       "metric_median": 26.6,
       "metric_max": 213.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 32,
+      "val_cheap": 38,
       "yoy": 71.1,
       "revenue_history": [
         {
@@ -1180,7 +1177,6 @@
         }
       ],
       "spark": [
-        902.0,
         949.0,
         954.0,
         993.0,
@@ -1244,7 +1240,8 @@
         710.0,
         677.0,
         670.0,
-        671.0
+        671.0,
+        604.0
       ],
       "quality": {
         "score": 54,
@@ -1269,18 +1266,18 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 34.73,
-        "metric_pctl": 70,
+        "metric_val": 31.26,
+        "metric_pctl": 66,
         "metric_min": 6.4,
         "metric_median": 25.2,
         "metric_max": 1880.0,
         "metric_why": null,
         "metric_cov": 95,
-        "metric_n": 3936,
+        "metric_n": 3937,
         "metric_since": "2010-01-01",
         "since_why": "ABF載板強循環(2018起營益率-4%↔30%)，拉長涵蓋多個循環，滾動5年只蓋到2021那一波",
-        "val_cheap": 30,
-        "composite": 66,
+        "val_cheap": 34,
+        "composite": 70,
         "label": "時機佳（便宜＋恐慌）"
       },
       "thesis": "<b>本業：ABF 載板</b>（半導體封裝基板，夾在 IC 與 PCB 中間那層）。上游吃玻纖布／銅箔基板 CCL，下游是 CPU／GPU 封裝。<br>⚠ 營益率是循環的：2021Q3 衝到 27%，2023–24 又掉回 4.4%，不是穩定的高毛利生意。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
@@ -1301,7 +1298,7 @@
       "metric_max": 2.5,
       "metric_why": "區間內只有 54% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 54,
-      "metric_n": 1190,
+      "metric_n": 1191,
       "metric_since": null,
       "val_cheap": 12,
       "yoy": 2.4,
@@ -1488,7 +1485,6 @@
         }
       ],
       "spark": [
-        48.5,
         49.95,
         48.8,
         50.1,
@@ -1578,19 +1574,19 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "pbr",
-        "metric_val": 1.15,
-        "metric_pctl": 95,
+        "metric_val": 1.06,
+        "metric_pctl": 94,
         "metric_min": 0.2,
         "metric_median": 0.53,
         "metric_max": 3.65,
         "metric_why": "區間內只有 54% 的交易日有本益比（虧損時沒有），改用股價淨值比",
         "metric_cov": 54,
-        "metric_n": 4130,
+        "metric_n": 4131,
         "metric_since": "2010-01-01",
         "since_why": "面板深循環(2018起營益率-32%↔26%)，FOPLP轉型還沒反映在本業營益率",
-        "val_cheap": 5,
-        "composite": 43,
-        "label": "時機差（貴＋貪婪）"
+        "val_cheap": 6,
+        "composite": 46,
+        "label": "普通（中性）"
       },
       "thesis": "<b>本業：面板（LCD）</b>——電視、筆電、車用顯示器，鴻海集團。重資產、深循環：營益率 2021Q2 衝到 +25.5%，2022Q3 掉到 −32%。<br>正在轉型「More than Panel」：① 把閒置面板廠改做 <b>FOPLP 面板級扇出型封裝</b>（用面板的大尺寸基板封晶片），2026 初晶片月產量拉到 4,000 萬顆以上、產線滿載；② 車用座艙 CarUX，2025-12 收購 Pioneer。<br>⚠ 近期獲利有一大塊是<b>賣廠的業外收入</b>（南科 Fab 5 賣給日月光等三筆，處分利益約 198 億、約 EPS 2.47 元），不是本業賺的——本業營益率 2026Q2 才 2.6%。<br>⚠ 卡片上用股價淨值比（PBR）：近 5 年只有一半左右的交易日有本益比。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
       "brk": "本業營益率回到負值（2025Q4 是 −2.1%）；或 FOPLP 訂單放不大，賣廠的處分利益用完之後獲利撐不住，代表轉型沒有成功。",
@@ -1601,18 +1597,18 @@
     {
       "code": "2454",
       "name": "聯發科",
-      "price": 3550.0,
+      "price": 3545.0,
       "metric": "per",
-      "metric_val": 57.1,
+      "metric_val": 57.02,
       "metric_pctl": 89,
       "metric_min": 6.8,
       "metric_median": 19.9,
       "metric_max": 87.3,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 9,
+      "val_cheap": 11,
       "yoy": 52.5,
       "revenue_history": [
         {
@@ -1797,7 +1793,6 @@
         }
       ],
       "spark": [
-        4415.0,
         4760.0,
         4710.0,
         4625.0,
@@ -1862,7 +1857,7 @@
         3775.0,
         3605.0,
         3795.0,
-        3550.0
+        3545.0
       ],
       "quality": {
         "score": 97,
@@ -1883,22 +1878,22 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 58,
+      "composite": 61,
       "label": "普通（中性）",
       "alt": {
         "metric": "per",
-        "metric_val": 57.1,
+        "metric_val": 57.02,
         "metric_pctl": 93,
         "metric_min": 6.8,
         "metric_median": 21.8,
         "metric_max": 87.3,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 1874,
+        "metric_n": 1875,
         "metric_since": "2019-04-01",
         "since_why": "營益率2018約6%→2019Q2起站上約10%且沒掉回(5G天璣世代)，從台階起算",
-        "val_cheap": 6,
-        "composite": 57,
+        "val_cheap": 7,
+        "composite": 59,
         "label": "普通（中性）"
       },
       "thesis": "<b>本業：IC 設計（無晶圓廠）</b>——手機晶片「天璣」系列是基本盤，另有 Wi-Fi／電視／車用晶片。<br>新主軸是 <b>AI ASIC</b>：替 Google 做客製化 TPU（v8x 2026 下半年量產），公司把 2026 年 AI ASIC 營收目標上修到 20 億美元（約占 8%），並預期 2027 年拉到 27%；NVIDIA 認了 35 億美元海外可轉債、Google 也參與。<br>⚠ ASIC 是<b>單一大客戶生意</b>：量大，但客戶自己就握有議價權，而且博通、超微在搶同一批訂單。手機 SoC 那塊仍看中國換機循環。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
@@ -1917,11 +1912,11 @@
       "metric_min": 0.48,
       "metric_median": 1.2,
       "metric_max": 8.11,
-      "metric_why": "區間內只有 48% 的交易日有本益比（虧損時沒有），改用股價淨值比",
-      "metric_cov": 48,
-      "metric_n": 1211,
+      "metric_why": "區間內只有 49% 的交易日有本益比（虧損時沒有），改用股價淨值比",
+      "metric_cov": 49,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 21,
+      "val_cheap": 22,
       "yoy": 365.4,
       "revenue_history": [
         {
@@ -2106,7 +2101,6 @@
         }
       ],
       "spark": [
-        496.0,
         517.0,
         531.0,
         523.0,
@@ -2192,8 +2186,8 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 63,
-      "label": "普通（中性）",
+      "composite": 65,
+      "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "pbr",
         "metric_val": 2.55,
@@ -2203,12 +2197,12 @@
         "metric_max": 68.89,
         "metric_why": "區間內只有 60% 的交易日有本益比（虧損時沒有），改用股價淨值比",
         "metric_cov": 60,
-        "metric_n": 4142,
+        "metric_n": 4143,
         "metric_since": "2010-01-01",
         "since_why": "DRAM深循環(2018起營益率-56%↔74%)，滾動5年只蓋到一個循環，拉長涵蓋多個谷底",
-        "val_cheap": 24,
-        "composite": 64,
-        "label": "普通（中性）"
+        "val_cheap": 25,
+        "composite": 66,
+        "label": "時機佳（便宜＋恐慌）"
       },
       "thesis": "<b>本業：DRAM 記憶體</b>（台塑集團）。做利基型 DDR3／DDR4 與常規記憶體，<b>不是 HBM 那條線</b>。<br>⚠ 這是<b>強循環股，不是成長股</b>：2023–25 連虧 11 季，2025Q3 才轉盈；2026Q2 靠 DRAM 漲價把毛利率拉到 79.5%、單季 EPS 14.66 元。這一輪缺貨的主因是三星／海力士／美光陸續停供 DDR4／LPDDR4。<br>⚠ <b>本益比低在這檔不是安全邊際，也不是頭部訊號</b>：2014 年以來本益比 ≤7 倍進場，一年後中位 +6.1%、勝率 57%，但 35% 的情況持有期間跌逾 30%（全部日子是 +3.9%、55%、39%，只略好；股價未還原配息，樣本只有幾個循環）。2018 年高點當天 6.96 倍，一年後 −40.5%；2021 年高點當天卻是 41 倍。該問的是這個 EPS 能維持幾年。<br>⚠ 卡片上這檔用<b>股價淨值比（PBR）不是本益比</b>：近 5 年將近一半的交易日沒有本益比（虧損時算不出來），拿 PER 算位階等於只跟賺錢的那半個循環比。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
       "brk": "DRAM 報價轉跌：毛利率從 2026Q3 的 85.7% 連兩季明顯回落；或三星、海力士、美光恢復供應、對手擴產，DDR4 缺貨解除。看報價和毛利率的方向，不要看本益比低不低，也別等到虧損才算。",
@@ -2220,18 +2214,18 @@
     {
       "code": "2308",
       "name": "台達電",
-      "price": 946.0,
+      "price": 953.0,
       "metric": "per",
-      "metric_val": 28.41,
-      "metric_pctl": 59,
+      "metric_val": 28.62,
+      "metric_pctl": 61,
       "metric_min": 20.7,
       "metric_median": 26.9,
       "metric_max": 93.6,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 29,
+      "val_cheap": 39,
       "yoy": 42.4,
       "revenue_history": [
         {
@@ -2416,7 +2410,6 @@
         }
       ],
       "spark": [
-        1825.0,
         1850.0,
         1805.0,
         1795.0,
@@ -2481,7 +2474,7 @@
         1075.0,
         1040.0,
         1045.0,
-        946.0
+        953.0
       ],
       "quality": {
         "score": 73,
@@ -2502,21 +2495,21 @@
       },
       "per_fix": null,
       "fund": 96,
-      "composite": 65,
+      "composite": 71,
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 28.41,
-        "metric_pctl": 65,
+        "metric_val": 28.62,
+        "metric_pctl": 66,
         "metric_min": 13.4,
         "metric_median": 26.1,
         "metric_max": 93.6,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 1630,
+        "metric_n": 1631,
         "metric_since": "2020-04-01",
         "since_why": "營益率中位數2018~19約7%→2020Q2起約11%且沒掉回8%以下；2025的AI台階(16%)才6季太年輕不採用",
-        "val_cheap": 35,
+        "val_cheap": 34,
         "composite": 69,
         "label": "時機佳（便宜＋恐慌）"
       },
@@ -2539,7 +2532,7 @@
       "metric_max": 7.5,
       "metric_why": "區間內只有 63% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 63,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 22,
       "yoy": 89.0,
@@ -2726,7 +2719,6 @@
         }
       ],
       "spark": [
-        118.5,
         130.0,
         135.0,
         126.0,
@@ -2823,7 +2815,7 @@
         "metric_max": 7.5,
         "metric_why": "區間內只有 64% 的交易日有本益比（虧損時沒有），改用股價淨值比",
         "metric_cov": 64,
-        "metric_n": 4151,
+        "metric_n": 4152,
         "metric_since": "2010-01-01",
         "since_why": "玻纖布循環(2018起營益率-26%↔26%、兩上兩下)，Low Dk轉型還沒證明是新台階",
         "val_cheap": 6,
@@ -2839,16 +2831,16 @@
     {
       "code": "5475",
       "name": "德宏",
-      "price": 148.5,
+      "price": 153.0,
       "metric": "pbr",
-      "metric_val": 13.55,
+      "metric_val": 13.96,
       "metric_pctl": 82,
       "metric_min": 0.94,
       "metric_median": 2.02,
       "metric_max": 56.98,
       "metric_why": "區間內只有 30% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 30,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 18,
       "yoy": 357.3,
@@ -3035,7 +3027,6 @@
         }
       ],
       "spark": [
-        190.0,
         194.0,
         190.0,
         193.0,
@@ -3100,7 +3091,7 @@
         145.0,
         139.0,
         152.5,
-        148.5
+        153.0
       ],
       "quality": {
         "score": 0,
@@ -3125,18 +3116,18 @@
       "label": "普通（中性）",
       "alt": {
         "metric": "pbr",
-        "metric_val": 13.55,
+        "metric_val": 13.96,
         "metric_pctl": 95,
         "metric_min": 0.34,
         "metric_median": 1.22,
         "metric_max": 56.98,
         "metric_why": "區間內只有 35% 的交易日有本益比（虧損時沒有），改用股價淨值比",
         "metric_cov": 35,
-        "metric_n": 4136,
+        "metric_n": 4137,
         "metric_since": "2010-01-01",
         "since_why": "玻纖布循環(2018起營益率-60%↔27%)，營收2018以來減半，不是轉型",
         "val_cheap": 5,
-        "composite": 56,
+        "composite": 58,
         "label": "普通（中性）"
       },
       "thesis": "<b>本業：印刷電路基層板、玻璃布</b>——跟富喬同一個產業（玻纖布），<b>不是 AI 視覺</b>（2026-09-11 查證更正）。<br><i>論點破 2026-11-06 AI 起草；持有理由待你補。</i>",
@@ -3148,18 +3139,18 @@
     {
       "code": "2360",
       "name": "致茂",
-      "price": 1120.0,
+      "price": 1010.0,
       "metric": "per",
-      "metric_val": 27.61,
-      "metric_pctl": 55,
+      "metric_val": 24.9,
+      "metric_pctl": 45,
       "metric_min": 13.6,
       "metric_median": 26.1,
       "metric_max": 88.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 45,
+      "val_cheap": 55,
       "yoy": 108.6,
       "revenue_history": [
         {
@@ -3344,7 +3335,6 @@
         }
       ],
       "spark": [
-        2030.0,
         2230.0,
         2265.0,
         2335.0,
@@ -3408,7 +3398,8 @@
         1160.0,
         1145.0,
         1125.0,
-        1120.0
+        1120.0,
+        1010.0
       ],
       "quality": {
         "score": 90,
@@ -3429,7 +3420,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 72,
+      "composite": 78,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：量測測試設備龍頭（Chroma）</b>——半導體、電動車電池、電源、太陽能，全靠它的機器測。<b>賣鏟子賣得最廣</b>，財務指紋 90 頂級。<br>護城河＝產品廣度＋龍頭地位＋長年認證黏著：只要電子業一直擴張就受惠，不用賭哪個題材贏。<br>⚠ 正因為這件事人人都懂，<b>估值很難便宜</b>（即時位階看卡片）；半導體／電動車資本支出本身也有循環。",
@@ -3450,9 +3441,9 @@
       "metric_max": 39.5,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 49,
+      "val_cheap": 55,
       "yoy": 31.8,
       "revenue_history": [
         {
@@ -3637,7 +3628,6 @@
         }
       ],
       "spark": [
-        284.0,
         282.0,
         270.0,
         271.0,
@@ -3723,7 +3713,7 @@
       },
       "per_fix": null,
       "fund": 83,
-      "composite": 70,
+      "composite": 74,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：AOI 光學檢測＋ICT 電路測試＋X-ray（AXI）</b>——電路板組裝後的「品管員」，用機器的眼睛驗良率。財務指紋 88 頂級，是三檔裡<b>最貼「AI 視覺／光學檢測」</b>的。<br>賭 AI 板、先進封裝、高階組裝的良率要求越來越嚴 → 檢測／測試需求結構性成長，<b>賣鏟子</b>不賭單一題材。<br>2026 年前 5 月 AI 伺服器約占營收 49%；Q3 營收 29 億、單季 EPS 3.53（Q2 為 3.86），10 月月營收年增 72%。<br>⚠ <b>營收強，但毛利率連兩季往下</b>：Q1 60.3% → Q2 58.7% → Q3 56.1%，營益率也從 38.9% 掉到 35.2%；公司 6 月法說講的是「維持 60% 上下」，這裡要盯。檢測設備仍受下游電子景氣牽動。",
@@ -3735,18 +3725,18 @@
     {
       "code": "3563",
       "name": "牧德",
-      "price": 547.0,
+      "price": 492.5,
       "metric": "per",
-      "metric_val": 29.33,
-      "metric_pctl": 45,
+      "metric_val": 26.41,
+      "metric_pctl": 43,
       "metric_min": 6.6,
       "metric_median": 31.8,
       "metric_max": 196.8,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 55,
+      "val_cheap": 57,
       "yoy": 77.5,
       "revenue_history": [
         {
@@ -3931,7 +3921,6 @@
         }
       ],
       "spark": [
-        693.0,
         699.0,
         695.0,
         688.0,
@@ -3995,7 +3984,8 @@
         538.0,
         568.0,
         540.0,
-        547.0
+        547.0,
+        492.5
       ],
       "quality": {
         "score": 75,
@@ -4016,7 +4006,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 76,
+      "composite": 79,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：PCB 自動光學檢測（AOI）設備</b>——做「機器的眼睛」，在電路板產線上挑出線路瑕疵。毛利約 6 成，是<b>賣鏟子的</b>。<br>賭 AI 帶動高階 PCB／HDI／載板升級：線路越細越密，越需要高階光學檢測，設備規格跟著往上賣。<br>2026Q3：營收 10.9 億創新高、毛利率 59.6%、單季 EPS 5.12；10 月月營收 4 億、年增 96%。公司稱 2026 年設備約七成對應 AI，2027 年目標八到九成，並預期第四季是今年最旺（公司自己的說法）。<br>⚠ 三檔檢測股裡<b>跟 PCB 景氣綁最緊</b>——客戶不擴廠就不買機台；財務指紋 75 靠高毛利撐，但 ROE 只有中段（16%），反映 PCB 循環讓獲利有起伏。",
@@ -4028,18 +4018,18 @@
     {
       "code": "2383",
       "name": "台光電",
-      "price": 3590.0,
+      "price": 3600.0,
       "metric": "per",
-      "metric_val": 38.46,
+      "metric_val": 38.57,
       "metric_pctl": 80,
       "metric_min": 7.6,
       "metric_median": 23.2,
       "metric_max": 131.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 17,
+      "val_cheap": 20,
       "yoy": 226.1,
       "revenue_history": [
         {
@@ -4224,7 +4214,6 @@
         }
       ],
       "spark": [
-        5415.0,
         5495.0,
         5340.0,
         5375.0,
@@ -4289,7 +4278,7 @@
         3980.0,
         3915.0,
         3970.0,
-        3590.0
+        3600.0
       ],
       "quality": {
         "score": 95,
@@ -4310,18 +4299,18 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 61,
+      "composite": 64,
       "label": "普通（中性）",
       "alt": {
         "metric": "per",
-        "metric_val": 38.46,
+        "metric_val": 38.57,
         "metric_pctl": 92,
         "metric_min": 6.9,
         "metric_median": 14.8,
         "metric_max": 131.9,
         "metric_why": null,
         "metric_cov": 100,
-        "metric_n": 2909,
+        "metric_n": 2910,
         "metric_since": "2015-01-01",
         "since_why": "營益率2010~14約7%→2015Q1起站上約15%且沒掉回舊低(之後最低10.3%)；2026Q2的27%才1季太年輕不採用",
         "val_cheap": 8,
@@ -4337,16 +4326,16 @@
     {
       "code": "2303",
       "name": "聯電",
-      "price": 84.1,
+      "price": 84.0,
       "metric": "per",
-      "metric_val": 12.42,
+      "metric_val": 12.4,
       "metric_pctl": 60,
       "metric_min": 5.8,
       "metric_median": 11.7,
       "metric_max": 44.9,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 40,
       "yoy": 17.5,
@@ -4533,7 +4522,6 @@
         }
       ],
       "spark": [
-        130.0,
         143.0,
         137.0,
         141.5,
@@ -4598,7 +4586,7 @@
         88.9,
         86.5,
         88.1,
-        84.1
+        84.0
       ],
       "quality": {
         "score": 70,
@@ -4631,18 +4619,18 @@
     {
       "code": "3105",
       "name": "穩懋",
-      "price": 565.0,
+      "price": 509.0,
       "metric": "pbr",
-      "metric_val": 5.29,
-      "metric_pctl": 97,
+      "metric_val": 4.77,
+      "metric_pctl": 92,
       "metric_min": 0.83,
       "metric_median": 1.99,
       "metric_max": 6.3,
       "metric_why": "區間內只有 80% 的交易日有本益比（虧損時沒有），改用股價淨值比",
       "metric_cov": 80,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 3,
+      "val_cheap": 8,
       "yoy": 29.8,
       "revenue_history": [
         {
@@ -4827,7 +4815,6 @@
         }
       ],
       "spark": [
-        449.5,
         450.5,
         441.5,
         464.0,
@@ -4891,7 +4878,8 @@
         526.0,
         578.0,
         561.0,
-        565.0
+        565.0,
+        509.0
       ],
       "quality": {
         "score": 24,
@@ -4912,7 +4900,7 @@
       },
       "per_fix": null,
       "fund": 81,
-      "composite": 51,
+      "composite": 55,
       "label": "普通（中性）",
       "alt": null,
       "thesis": "<b>本業：砷化鎵（GaAs）晶圓代工</b>——原本的主力是手機射頻功率放大器，現在往基礎建設與光通訊轉：2026Q3 Infrastructure＋Optical 合計已占營收過半。<br>賭 AI 資料中心的光通訊雷射（VCSEL、CW Laser、EML）接手手機，把它從手機循環股變成基礎建設供應商。2026Q3 自結：營收 58.6 億、毛利率 37.4%（18 季新高）、單季 EPS 4.55；公司估 Q4 毛利率約 37%～39%。<br>⚠ <b>Q3 獲利有一塊不是本業</b>：業外 6.98 億，主要來自持股 23% 的聯茂。<br>⚠ 高階產品時程還遠：報導指 CW Laser、EML 預計 2028 年量產，現在的股價已先反映一部分。財務指紋只有 24（近 5 年平均 ROE 4.2%），卡片用股價淨值比（PBR）。手機淡季與記憶體缺貨是公司自己點名的風險。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -4924,18 +4912,18 @@
     {
       "code": "3017",
       "name": "奇鋐",
-      "price": 2535.0,
+      "price": 2285.0,
       "metric": "per",
-      "metric_val": 28.02,
-      "metric_pctl": 46,
+      "metric_val": 25.26,
+      "metric_pctl": 39,
       "metric_min": 9.3,
       "metric_median": 29.1,
       "metric_max": 60.2,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 54,
+      "val_cheap": 61,
       "yoy": 38.8,
       "revenue_history": [
         {
@@ -5120,7 +5108,6 @@
         }
       ],
       "spark": [
-        3570.0,
         3420.0,
         3285.0,
         3380.0,
@@ -5184,7 +5171,8 @@
         2570.0,
         2615.0,
         2545.0,
-        2535.0
+        2535.0,
+        2285.0
       ],
       "quality": {
         "score": 86,
@@ -5205,7 +5193,7 @@
       },
       "per_fix": null,
       "fund": 92,
-      "composite": 74,
+      "composite": 79,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：散熱</b>——風扇、均熱片、水冷板與水冷系統，把 AI 晶片的熱帶走。賣給伺服器與 GPU／ASIC 供應鏈，是<b>賣鏟子的</b>，財務指紋 86 頂級。<br>賭晶片功耗一路往上，氣冷不夠用，單台伺服器的散熱金額跟著放大。2026Q2 營收 491 億、毛利率 32.6%（2025Q1 為 25.8%）、營益率 27.4%、單季 EPS 24.37；9 月月營收 210 億、年增 45%。券商普遍看液冷占比提升帶動毛利，也有預估 ASIC 在液冷業務的占比會明顯拉高（券商預估，不是公司指引）。<br>⚠ 營收年增率從 66% 一路收斂到 45%，基期已經變高。毛利率一年多拉高近 7 個百分點，後續能不能守住才是重點。<br>⚠ 券商 2027 年 EPS 預估從 131 到 183 元，落差很大，別把任何一個數字當共識。2026Q3 財報查的時候還沒看到。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -5217,18 +5205,18 @@
     {
       "code": "8069",
       "name": "元太",
-      "price": 131.0,
+      "price": 133.0,
       "metric": "per",
-      "metric_val": 14.7,
-      "metric_pctl": 4,
+      "metric_val": 14.93,
+      "metric_pctl": 5,
       "metric_min": 13.4,
       "metric_median": 25.7,
       "metric_max": 52.3,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 93,
+      "val_cheap": 95,
       "yoy": 61.8,
       "revenue_history": [
         {
@@ -5413,7 +5401,6 @@
         }
       ],
       "spark": [
-        148.5,
         150.5,
         147.0,
         149.5,
@@ -5478,7 +5465,7 @@
         127.0,
         135.0,
         137.5,
-        131.0
+        133.0
       ],
       "quality": {
         "score": 72,
@@ -5499,7 +5486,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 92,
+      "composite": 94,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：電子紙</b>（全球主要的電子紙模組供應商）——電子貨架標籤（ESL）、閱讀器、電子看板。高毛利、掌握材料專利，是這個利基市場的主導者。<br>賭 ESL 與彩色電子紙持續滲透，加上大尺寸看板打開新用途。2026Q2 營收 102 億、毛利率 58.7%、營益率 34.7%、單季 EPS 3.23。<br>⚠ <b>位階 0% 不等於撿到便宜</b>：本益比是近 5 年最低，但 2026 上半年營收 188.5 億，跟 2025 上半年 186.9 億幾乎持平，7 月月營收還年減 26%。市場可能是在懷疑成長，不是忘了它。先搞清楚為什麼沒人要，再談便宜。<br>⚠ 單季起伏大：2025Q4 營益率掉到 9.8%，隔季又回到 32.6%。ESL 的成長數字我只查到 2024 年以前的舊報導，2026 年現況還沒查到。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -5511,18 +5498,18 @@
     {
       "code": "1519",
       "name": "華城",
-      "price": 484.5,
+      "price": 486.0,
       "metric": "per",
-      "metric_val": 31.65,
+      "metric_val": 31.74,
       "metric_pctl": 19,
       "metric_min": 18.2,
       "metric_median": 40.7,
       "metric_max": 96.8,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 79,
+      "val_cheap": 81,
       "yoy": 33.4,
       "revenue_history": [
         {
@@ -5707,7 +5694,6 @@
         }
       ],
       "spark": [
-        746.0,
         739.0,
         728.0,
         735.0,
@@ -5772,7 +5758,7 @@
         509.0,
         492.5,
         494.5,
-        484.5
+        486.0
       ],
       "quality": {
         "score": 75,
@@ -5793,7 +5779,7 @@
       },
       "per_fix": null,
       "fund": 85,
-      "composite": 82,
+      "composite": 85,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：重電——電力變壓器、配電盤</b>（把高壓電降到工廠、資料中心用得上的那一段）。同題材還有中興電、士電。<br>賭兩件事同時發生：美國老舊電網汰換＋AI 資料中心新增用電，變壓器缺貨、交期拉長，接單價跟著往上。毛利率從 2022 年約 20% 升到 2026Q2 的 43.5%，營益率 22.1%。<br>⚠ <b>毛利在漲、營收沒跟上</b>：2026 上半年營收 102 億，跟 2025 上半年 105 億差不多，9 月月營收年增只有 7%。這個論點要成立，得看訂單轉成出貨、以及新產能（觀音三期、台中廠預計 2027Q2 投產）開出來之後營收有沒有放大。<br>⚠ 美國占外銷的大宗，關稅與美國政策是外部變數。在手訂單逾 300 億、能見度看到 2028 是 2025 年的報導，還沒查到 2026 年的更新數字。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -5805,18 +5791,18 @@
     {
       "code": "1513",
       "name": "中興電",
-      "price": 135.5,
+      "price": 135.0,
       "metric": "per",
-      "metric_val": 14.73,
+      "metric_val": 14.68,
       "metric_pctl": 22,
       "metric_min": 8.8,
       "metric_median": 20.3,
       "metric_max": 66.0,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 77,
+      "val_cheap": 78,
       "yoy": 8.4,
       "revenue_history": [
         {
@@ -6001,7 +5987,6 @@
         }
       ],
       "spark": [
-        165.5,
         167.0,
         165.0,
         167.0,
@@ -6066,7 +6051,7 @@
         138.5,
         136.5,
         137.5,
-        135.5
+        135.0
       ],
       "quality": {
         "score": 73,
@@ -6087,7 +6072,7 @@
       },
       "per_fix": null,
       "fund": 55,
-      "composite": 74,
+      "composite": 76,
       "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：重電——氣體絕緣開關（GIS）為主</b>，也做變壓器與工程；另有氫能等新事業。同題材還有華城、士電，差別是<b>中興電主要吃台灣內需（台電）</b>，華城吃美國。<br>賭台電強韌電網計畫（約 5,600 億，另新增配電升級預算）把訂單排滿，再加上資料中心、半導體廠的用電。重電在手訂單 431 億（2026Q1 底）；2026Q2 營收 75 億、毛利率 28.4%、營益率 20.1%、單季 EPS 2.56，9 月月營收年增 11%。<br>⚠ <b>客戶高度集中在台電</b>，訂單與付款節奏跟著台電預算和工程進度走。美國單（約 1,900 萬美元）與半導體廠認證都還在起步，先別算進主軸；氫能也還看不到具體營運數字。<br>⚠ 在手訂單是 2026 年 4 月的數字，Q3 法說內容還沒查到。<br><i>2026-11-06 AI 起草，你自己的持有理由請確認後改寫。</i>",
@@ -6099,18 +6084,18 @@
     {
       "code": "1503",
       "name": "士電",
-      "price": 156.0,
+      "price": 156.5,
       "metric": "per",
-      "metric_val": 20.67,
+      "metric_val": 20.73,
       "metric_pctl": 25,
       "metric_min": 14.1,
       "metric_median": 28.5,
       "metric_max": 76.4,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 73,
+      "val_cheap": 75,
       "yoy": 22.6,
       "revenue_history": [
         {
@@ -6296,7 +6281,6 @@
       ],
       "spark": [
         207.5,
-        207.5,
         204.5,
         206.0,
         205.0,
@@ -6360,7 +6344,7 @@
         162.0,
         160.0,
         162.0,
-        156.0
+        156.5
       ],
       "quality": {
         "score": 41,
@@ -6393,18 +6377,18 @@
     {
       "code": "2449",
       "name": "京元電",
-      "price": 163.5,
+      "price": 164.5,
       "metric": "per",
-      "metric_val": 21.71,
-      "metric_pctl": 69,
+      "metric_val": 21.84,
+      "metric_pctl": 70,
       "metric_min": 5.2,
       "metric_median": 17.4,
       "metric_max": 47.6,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
-      "val_cheap": 24,
+      "val_cheap": 30,
       "yoy": 35.8,
       "revenue_history": [
         {
@@ -6589,7 +6573,6 @@
         }
       ],
       "spark": [
-        262.0,
         273.0,
         268.5,
         270.0,
@@ -6654,7 +6637,7 @@
         176.5,
         176.5,
         180.0,
-        163.5
+        164.5
       ],
       "quality": {
         "score": 79,
@@ -6675,8 +6658,8 @@
       },
       "per_fix": null,
       "fund": 88,
-      "composite": 61,
-      "label": "普通（中性）",
+      "composite": 65,
+      "label": "時機佳（便宜＋恐慌）",
       "alt": null,
       "thesis": "<b>本業：半導體測試代工</b>——晶圓測試、預燒（Burn-in）、成品測試，晶片變成成品前的最後幾關品管。客戶以 AI 晶片（GPU、ASIC）為成長主軸。<br>賭 AI 晶片測試時間越拉越長、ASIC 開始放量：今年資本支出上修到 500 億，新增產能 2027 年陸續開出。法人稱博通訂單放量、聯發科 TPU 後段測試 9 月起爬坡（法人說法，不是公司指引）。2026Q3 營收 121.4 億、年增 30.7%，單季 EPS 2.06；10 月月營收 44.3 億、年增 29.5%。<br>⚠ <b>擴產的成本先來了</b>：毛利率 Q1 39.7% → Q2 39.5% → Q3 37.6%，報導指電費季增近 40%，折舊與人事也在增加。<br>⚠ 法人指主要客戶還在調整零組件規格，部分測試需求遞延，全年營收成長降到約 33%～34%。券商 2027 年 EPS 預估 14～15 元要靠營收年增五成以上，別當成已經賺到的數字。<br>⚠ <b>跌深不等於便宜</b>：距 2026 年高點跌 42%，本益比位階仍約 83%（2026-11-06，即時看卡片）。<br>加入原因：比對收藏筆記一支 ASIC 影片的線索，影片沒講公司名字，不代表就是它。<br><i>2026-11-07 AI 起草，你自己的持有理由請確認後改寫。</i>",
       "brk": "毛利率跌破 35% 而且營收沒跟上（折舊、電費吃掉擴產效益）；或客戶遞延變成砍單、2027 年新產能開出後填不滿；或博通、聯發科 TPU 的測試單沒有放量，成長還是押在單一大客戶。",
@@ -6696,7 +6679,7 @@
       "metric_max": 45.1,
       "metric_why": null,
       "metric_cov": 100,
-      "metric_n": 1211,
+      "metric_n": 1212,
       "metric_since": null,
       "val_cheap": 37,
       "yoy": 28.8,
@@ -6883,7 +6866,6 @@
         }
       ],
       "spark": [
-        276.5,
         280.0,
         275.5,
         281.0,
@@ -6981,9 +6963,8 @@
     {
       "code": "00631L",
       "name": "元大台灣50正2",
-      "price": 21.86,
+      "price": 21.93,
       "spark": [
-        36.64,
         37.84,
         37.49,
         37.54,
@@ -7048,7 +7029,7 @@
         24.68,
         24.15,
         24.57,
-        21.86
+        21.93
       ],
       "metric": null,
       "metric_val": null,
@@ -7076,7 +7057,7 @@
     "market": 0.35
   },
   "intraday": {
-    "time": "11:02"
+    "time": "11:30"
   },
   "disclaimer": "溫度計不是買賣訊號。沒有模型能可靠擇時；它只給情境傾向。非投資建議，決策與風險自負。"
 }
