@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:07:39+00:00",
+  "generated_at": "2026-12-23T17:01:32+00:00",
   "market": {
     "score": 89,
     "tag": "極度恐慌(罕見)",
@@ -8,7 +8,7 @@
     "dd": -25.2,
     "vol": 42.9,
     "date": "2026-12-23",
-    "margin_note": "融資餘額 4243 億 · 近一年位階 33%（3352–6533） · 近一月 -3%"
+    "margin_note": "融資餘額 4202 億 · 近一年位階 31%（3376–6533） · 近一月 -3%"
   },
   "prev": {
     "date": "2026-12-22",
@@ -366,7 +366,7 @@
       "name": "緯穎",
       "price": 1545.0,
       "metric": "per",
-      "metric_val": 13.62,
+      "metric_val": 13.63,
       "metric_pctl": 23,
       "metric_min": 5.0,
       "metric_median": 17.6,
@@ -649,7 +649,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 13.62,
+        "metric_val": 13.63,
         "metric_pctl": 21,
         "metric_min": 5.0,
         "metric_median": 17.8,
@@ -2833,7 +2833,7 @@
       "name": "德宏",
       "price": 131.5,
       "metric": "pbr",
-      "metric_val": 11.99,
+      "metric_val": 12.0,
       "metric_pctl": 79,
       "metric_min": 0.94,
       "metric_median": 2.02,
@@ -3116,7 +3116,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "pbr",
-        "metric_val": 11.99,
+        "metric_val": 12.0,
         "metric_pctl": 94,
         "metric_min": 0.34,
         "metric_median": 1.22,
@@ -3141,7 +3141,7 @@
       "name": "致茂",
       "price": 870.0,
       "metric": "per",
-      "metric_val": 21.45,
+      "metric_val": 21.44,
       "metric_pctl": 28,
       "metric_min": 13.6,
       "metric_median": 26.1,
@@ -4329,7 +4329,7 @@
       "price": 82.1,
       "metric": "per",
       "metric_val": 12.13,
-      "metric_pctl": 56,
+      "metric_pctl": 57,
       "metric_min": 5.8,
       "metric_median": 11.7,
       "metric_max": 44.9,
@@ -4337,7 +4337,7 @@
       "metric_cov": 100,
       "metric_n": 1211,
       "metric_since": null,
-      "val_cheap": 44,
+      "val_cheap": 43,
       "yoy": 17.5,
       "revenue_history": [
         {
@@ -4622,7 +4622,7 @@
       "price": 518.0,
       "metric": "pbr",
       "metric_val": 4.85,
-      "metric_pctl": 93,
+      "metric_pctl": 94,
       "metric_min": 0.83,
       "metric_median": 1.99,
       "metric_max": 6.3,
@@ -4630,7 +4630,7 @@
       "metric_cov": 80,
       "metric_n": 1211,
       "metric_since": null,
-      "val_cheap": 7,
+      "val_cheap": 6,
       "yoy": 29.8,
       "revenue_history": [
         {
@@ -7056,8 +7056,6 @@
     "fund": 0.25,
     "market": 0.35
   },
-  "intraday": {
-    "time": "13:33"
-  },
+  "intraday": null,
   "disclaimer": "溫度計不是買賣訊號。沒有模型能可靠擇時；它只給情境傾向。非投資建議，決策與風險自負。"
 }
