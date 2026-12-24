@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T06:07:28+00:00",
+  "generated_at": "2026-12-24T17:01:36+00:00",
   "market": {
     "score": 86,
     "tag": "極度恐慌(罕見)",
@@ -8,7 +8,7 @@
     "dd": -23.6,
     "vol": 42.6,
     "date": "2026-12-24",
-    "margin_note": "融資餘額 4202 億 · 近一年位階 31%（3376–6533） · 近一月 -3%"
+    "margin_note": "融資餘額 4204 億 · 近一年位階 31%（3389–6533） · 近一月 -7%"
   },
   "prev": {
     "date": "2026-12-23",
@@ -367,7 +367,7 @@
       "price": 1675.0,
       "metric": "per",
       "metric_val": 14.78,
-      "metric_pctl": 29,
+      "metric_pctl": 30,
       "metric_min": 5.0,
       "metric_median": 17.5,
       "metric_max": 38.5,
@@ -375,7 +375,7 @@
       "metric_cov": 100,
       "metric_n": 1211,
       "metric_since": null,
-      "val_cheap": 71,
+      "val_cheap": 70,
       "yoy": 77.1,
       "revenue_history": [
         {
@@ -645,7 +645,7 @@
       },
       "per_fix": null,
       "fund": 100,
-      "composite": 84,
+      "composite": 83,
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
@@ -3141,7 +3141,7 @@
       "name": "致茂",
       "price": 894.0,
       "metric": "per",
-      "metric_val": 22.03,
+      "metric_val": 22.04,
       "metric_pctl": 32,
       "metric_min": 13.6,
       "metric_median": 26.1,
@@ -4020,7 +4020,7 @@
       "name": "台光電",
       "price": 3250.0,
       "metric": "per",
-      "metric_val": 34.81,
+      "metric_val": 34.82,
       "metric_pctl": 72,
       "metric_min": 7.6,
       "metric_median": 23.4,
@@ -4303,7 +4303,7 @@
       "label": "時機佳（便宜＋恐慌）",
       "alt": {
         "metric": "per",
-        "metric_val": 34.81,
+        "metric_val": 34.82,
         "metric_pctl": 89,
         "metric_min": 6.9,
         "metric_median": 14.8,
@@ -4621,7 +4621,7 @@
       "name": "穩懋",
       "price": 537.0,
       "metric": "pbr",
-      "metric_val": 5.03,
+      "metric_val": 5.02,
       "metric_pctl": 95,
       "metric_min": 0.83,
       "metric_median": 1.99,
@@ -6672,7 +6672,7 @@
       "name": "力成",
       "price": 189.0,
       "metric": "per",
-      "metric_val": 16.12,
+      "metric_val": 16.13,
       "metric_pctl": 61,
       "metric_min": 5.3,
       "metric_median": 13.6,
@@ -7056,8 +7056,6 @@
     "fund": 0.25,
     "market": 0.35
   },
-  "intraday": {
-    "time": "13:33"
-  },
+  "intraday": null,
   "disclaimer": "溫度計不是買賣訊號。沒有模型能可靠擇時；它只給情境傾向。非投資建議，決策與風險自負。"
 }
